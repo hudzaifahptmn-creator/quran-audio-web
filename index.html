@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="id" class="dark">
 <head>
@@ -203,7 +204,7 @@
   <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-[9999] flex flex-col gap-2 w-[92%] max-w-md pointer-events-none"></div>
 
   <!-- Hidden Audio Engine -->
-  <audio id="quran-audio-el" preload="metadata" crossorigin="anonymous"></audio>
+  <audio id="quran-audio-el" preload="none" playsinline></audio>
 
   <script>
   (() => {
@@ -965,39 +966,45 @@
       }
       safeStorage.set('recentSurahs', state.recentSurahs);
 
-      const url = qari.audioUrl(surah.number);
-      audioEl.src = url;
-      audioEl.playbackRate = state.player.speed;
-      audioEl.volume = state.player.volume;
+      const primaryUrl = qari.audioUrl(surah.number);
+      const fallbackUrls = [
+        primaryUrl,
+        `https://server8.mp3quran.net/afs/${pad3(surah.number)}.mp3`,
+        `https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/${surah.number}.mp3`,
+        `https://server11.mp3quran.net/sds/${pad3(surah.number)}.mp3`
+      ].filter((v, i, a) => v && a.indexOf(v) === i);
+
+      const tryPlayIndex = (idx) => {
+        if (idx >= fallbackUrls.length) {
+          state.player.isPlaying = false;
+          state.player.isLoading = false;
+          showToast('Gagal memuat audio. Periksa koneksi internet Anda.', 'error');
+          renderPlayerBars();
+          return;
+        }
+        const tryUrl = fallbackUrls[idx];
+        audioEl.src = tryUrl;
+        audioEl.load();
+        audioEl.playbackRate = state.player.speed;
+        audioEl.volume = state.player.volume;
+        const p = audioEl.play();
+        if (p && typeof p.then === 'function') {
+          p.then(() => {
+            state.player.isPlaying = true;
+            state.player.isLoading = false;
+            if (idx > 0) showToast(`Memutar ${surah.latin} (server cadangan)`, 'info');
+            updateMediaSession(surah, qari);
+            renderPlayerBars();
+          }).catch(() => {
+            tryPlayIndex(idx + 1);
+          });
+        }
+      };
 
       if (autoPlay) {
-        audioEl.play().then(() => {
-          state.player.isPlaying = true;
-          state.player.isLoading = false;
-          updateMediaSession(surah, qari);
-          renderPlayerBars();
-        }).catch(() => {
-          // Fallback to Islamic Network Alafasy if reciter server fails
-          if (!url.includes('cdn.islamic.network')) {
-            audioEl.src = `https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/${surah.number}.mp3`;
-            audioEl.play().then(() => {
-              state.player.isPlaying = true;
-              state.player.isLoading = false;
-              showToast(`Memutar ${surah.latin} (sumber cadangan CDN)`, 'info');
-              renderPlayerBars();
-            }).catch(() => {
-              state.player.isPlaying = false;
-              state.player.isLoading = false;
-              showToast('Gagal memutar audio. Periksa koneksi internet Anda.', 'error');
-              renderPlayerBars();
-            });
-          } else {
-            state.player.isPlaying = false;
-            state.player.isLoading = false;
-            showToast('Klik Play kembali untuk memulai audio.', 'info');
-            renderPlayerBars();
-          }
-        });
+        tryPlayIndex(0);
+      } else {
+        audioEl.src = primaryUrl;
       }
       render();
     }
@@ -1015,7 +1022,7 @@
     }
 
     function togglePlayPause() {
-      if (!audioEl.src) {
+      if (!audioEl.src || audioEl.error || audioEl.readyState === 0) {
         playSurah(state.player.surah, state.player.qariId, true);
         return;
       }
@@ -1023,7 +1030,9 @@
         audioEl.play().then(() => {
           state.player.isPlaying = true;
           renderPlayerBars();
-        }).catch(() => showToast('Gagal melanjutkan audio.', 'error'));
+        }).catch(() => {
+          playSurah(state.player.surah, state.player.qariId, true);
+        });
       } else {
         audioEl.pause();
         state.player.isPlaying = false;
@@ -1189,6 +1198,9 @@
         if (json && json.data && json.data.timings) {
           state.prayer.timings = json.data.timings;
           state.prayer.hijri = json.data.date?.hijri || null;
+          if (window.AndroidAdhan && typeof window.AndroidAdhan.syncPrayerTimes === 'function') {
+            window.AndroidAdhan.syncPrayerTimes(lat, lng, state.prayer.method, state.prayer.school);
+          }
         } else {
           state.prayer.timings = FALLBACK_TIMINGS;
         }
@@ -2104,7 +2116,7 @@
                 Mode Senyap: ${state.adhan.silentMode ? 'AKTIF' : 'NONAKTIF'}
               </button>
               <button data-action="req-notif-perm" class="px-3.5 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-semibold">
-                Izin Notifikasi (${state.adhan.notifPermission})
+                ${window.AndroidAdhan ? 'Notifikasi APK (Aktif Native)' : `Izin Notifikasi (${state.adhan.notifPermission})`}
               </button>
             </div>
 
@@ -2924,7 +2936,12 @@
       }
       else if (act === 'test-adhan') {
         ambientEngine.playAdhanChime(state.adhan.volume, state.adhan.voice);
-        showToast(`Memutar tes suara azan (${state.adhan.voice.toUpperCase()})...`, 'success');
+        if (window.AndroidAdhan && typeof window.AndroidAdhan.testAlarmIn10Seconds === 'function') {
+          window.AndroidAdhan.testAlarmIn10Seconds();
+          showToast('Tes suara azan aktif + alarm APK disetel (bunyi 10 detik lagi walau app ditutup).', 'success');
+        } else {
+          showToast(`Memutar tes suara azan (${state.adhan.voice.toUpperCase()})...`, 'success');
+        }
       }
       else if (act === 'toggle-adhan-silent') {
         state.adhan.silentMode = !state.adhan.silentMode;
@@ -3269,3 +3286,4 @@
   </script>
 </body>
 </html>
+```
