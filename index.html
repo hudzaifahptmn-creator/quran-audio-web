@@ -204,6 +204,7 @@
 
   <!-- Hidden Audio Engine -->
   <audio id="quran-audio-el" preload="none" playsinline></audio>
+  <audio id="adhan-audio-el" preload="none" playsinline></audio>
 
   <script>
   (() => {
@@ -941,6 +942,62 @@
     // 7. AUDIO PLAYER ENGINE (REAL LEGITIMATE STREAMING + MEDIA SESSION)
     // =========================================================================
     const audioEl = document.getElementById('quran-audio-el');
+    const adhanEl = document.getElementById('adhan-audio-el');
+    const ADHAN_STREAM_URLS = {
+      makkah: 'https://www.islamcan.com/audio/adhan/azan1.mp3',
+      madinah: 'https://www.islamcan.com/audio/adhan/azan2.mp3',
+      alaqsa: 'https://www.islamcan.com/audio/adhan/azan3.mp3',
+      alafasy: 'https://www.islamcan.com/audio/adhan/azan4.mp3'
+    };
+    let isAdhanPlaying = false;
+
+    function stopOnlineAdhan() {
+      try { adhanEl.pause(); adhanEl.currentTime = 0; } catch (e) {}
+      isAdhanPlaying = false;
+      render();
+    }
+
+    function playOnlineAdhan(voiceKey = state.adhan.voice, volume = state.adhan.volume, fallbackOnly = false) {
+      if (state.adhan.silentMode) {
+        showToast('Mode Senyap aktif — suara azan dibisukan.', 'info');
+        return;
+      }
+      if (fallbackOnly) {
+        ambientEngine.playAdhanChime(volume, voiceKey);
+        return;
+      }
+      // Pause murottal briefly if playing so audio does not overlap
+      if (state.player.isPlaying) {
+        audioEl.pause();
+        state.player.isPlaying = false;
+      }
+      const primary = ADHAN_STREAM_URLS[voiceKey] || ADHAN_STREAM_URLS.makkah;
+      const tryList = [primary, ADHAN_STREAM_URLS.makkah, ADHAN_STREAM_URLS.madinah].filter((v, i, a) => v && a.indexOf(v) === i);
+      const tryIdx = (i) => {
+        if (i >= tryList.length) {
+          isAdhanPlaying = false;
+          ambientEngine.playAdhanChime(volume, voiceKey);
+          showToast('Koneksi azan online gagal — memutar nada cadangan.', 'warning');
+          render();
+          return;
+        }
+        adhanEl.src = tryList[i];
+        adhanEl.volume = volume;
+        adhanEl.load();
+        const p = adhanEl.play();
+        if (p && typeof p.then === 'function') {
+          p.then(() => {
+            isAdhanPlaying = true;
+            showToast(`Memutar azan online (${voiceKey.toUpperCase()})...`, 'success');
+            render();
+          }).catch(() => tryIdx(i + 1));
+        }
+      };
+      tryIdx(0);
+    }
+
+    adhanEl.addEventListener('ended', () => { isAdhanPlaying = false; render(); });
+
 
     function playSurah(surahNum, qariId = state.player.qariId, autoPlay = true) {
       const user = getCurrentUser();
@@ -1299,7 +1356,7 @@
         const triggerKey = `${now.toDateString()}-${next.key}`;
         if (diff <= 1 && state.adhan.enabled[next.key] && state.prayer.lastTriggeredKey !== triggerKey) {
           state.prayer.lastTriggeredKey = triggerKey;
-          if (!state.adhan.silentMode) ambientEngine.playAdhanChime(state.adhan.volume, state.adhan.voice);
+          if (!state.adhan.silentMode) playOnlineAdhan(state.adhan.voice, state.adhan.volume);
           showToast(`Waktu ${next.label} telah tiba (${next.time})`, 'success');
           if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
             try { new Notification(`Waktu ${next.label} Tiba`, { body: `Saatnya menunaikan salat ${next.label} (${state.prayer.location.name})` }); } catch (e) {}
@@ -2061,8 +2118,8 @@
           <div class="rounded-3xl p-4 sm:p-5 bg-theme-card border border-theme space-y-4">
             <div class="flex items-center justify-between">
               <h2 class="text-sm font-bold flex items-center gap-2"><i data-lucide="volume-2" class="w-4 h-4 text-amber-400"></i> Pengaturan Suara Azan</h2>
-              <button data-action="test-adhan" class="px-3.5 py-1.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-bold flex items-center gap-1.5">
-                <i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i> Tes Suara Azan
+              <button data-action="test-adhan" class="px-3.5 py-1.5 rounded-full ${isAdhanPlaying ? 'bg-red-500/25 border-red-400/50 text-red-200' : 'bg-amber-500/20 border-amber-400/40 text-amber-300'} border text-xs font-bold flex items-center gap-1.5">
+                <i data-lucide="${isAdhanPlaying ? 'square' : 'play'}" class="w-3.5 h-3.5 fill-current"></i> ${isAdhanPlaying ? 'Hentikan Azan' : 'Tes Suara Azan'}
               </button>
             </div>
 
@@ -2934,12 +2991,14 @@
         render();
       }
       else if (act === 'test-adhan') {
-        ambientEngine.playAdhanChime(state.adhan.volume, state.adhan.voice);
+        if (isAdhanPlaying) {
+          stopOnlineAdhan();
+          showToast('Suara azan dihentikan.', 'info');
+          return;
+        }
+        playOnlineAdhan(state.adhan.voice, state.adhan.volume);
         if (window.AndroidAdhan && typeof window.AndroidAdhan.testAlarmIn10Seconds === 'function') {
           window.AndroidAdhan.testAlarmIn10Seconds();
-          showToast('Tes suara azan aktif + alarm APK disetel (bunyi 10 detik lagi walau app ditutup).', 'success');
-        } else {
-          showToast(`Memutar tes suara azan (${state.adhan.voice.toUpperCase()})...`, 'success');
         }
       }
       else if (act === 'toggle-adhan-silent') {
@@ -3198,6 +3257,7 @@
       }
       else if (el.id === 'adhan-vol-range') {
         state.adhan.volume = Number(el.value);
+        if (adhanEl) adhanEl.volume = state.adhan.volume;
         safeStorage.set('adhan', state.adhan);
         render();
       }
