@@ -1194,6 +1194,7 @@
       if (audioEl.paused) {
         audioEl.play().then(() => {
           state.player.isPlaying = true;
+          syncAndroidMediaNotif(true);
           renderPlayerBars();
         }).catch(() => {
           playSurah(state.player.surah, state.player.qariId, true);
@@ -1201,6 +1202,7 @@
       } else {
         audioEl.pause();
         state.player.isPlaying = false;
+        syncAndroidMediaNotif(false);
         renderPlayerBars();
       }
     }
@@ -1225,6 +1227,25 @@
       playSurah(prevNum, state.player.qariId, true);
     }
 
+    function syncAndroidMediaNotif(isPlaying) {
+      if (window.AndroidAdhan && typeof window.AndroidAdhan.updateMediaNotification === 'function') {
+        const surah = getSurah(state.player.surah);
+        const qari = getQari(state.player.qariId);
+        const title = `${surah.number}. ${surah.latin} (${surah.arabic})`;
+        window.AndroidAdhan.updateMediaNotification(title, qari.name, Boolean(isPlaying));
+      }
+    }
+
+    function clearAndroidMediaNotif() {
+      if (window.AndroidAdhan && typeof window.AndroidAdhan.clearMediaNotification === 'function') {
+        window.AndroidAdhan.clearMediaNotification();
+      }
+    }
+
+    window.__mediaPrev = () => playPrevSurah();
+    window.__mediaToggle = () => togglePlayPause();
+    window.__mediaNext = () => playNextSurah();
+
     function updateMediaSession(surah, qari) {
       if ('mediaSession' in navigator) {
         try {
@@ -1239,6 +1260,7 @@
           navigator.mediaSession.setActionHandler('previoustrack', playPrevSurah);
         } catch (e) {}
       }
+      syncAndroidMediaNotif(state.player.isPlaying);
     }
 
     audioEl.addEventListener('timeupdate', () => {
@@ -2972,6 +2994,7 @@
         audioEl.pause();
         state.player.isPlaying = false;
         state.player.miniHidden = true;
+        clearAndroidMediaNotif();
         renderPlayerBars();
       }
       else if (act === 'admin-refresh-users') {
