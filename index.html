@@ -1,0 +1,3271 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Quran Audio" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+  <title>QURAN AUDIO – MUSLIM PRO</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            arabic: ['Amiri', 'Traditional Arabic', 'serif'],
+          },
+          colors: {
+            obsidian: '#000000',
+            surface: '#0B0F0E',
+            card: '#121816',
+            emeraldPro: '#10B981',
+            emeraldDeep: '#059669',
+            goldPro: '#D4AF37',
+            goldLight: '#F5D061',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg-main: #000000;
+      --bg-surface: #0B0F0E;
+      --bg-card: #121816;
+      --bg-card-hover: #18221F;
+      --text-primary: #FFFFFF;
+      --text-secondary: #9CA3AF;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --accent-emerald: #10B981;
+      --accent-gold: #D4AF37;
+    }
+    html.light-theme {
+      --bg-main: #F4F7F5;
+      --bg-surface: #FFFFFF;
+      --bg-card: #FFFFFF;
+      --bg-card-hover: #ECFDF5;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --border-subtle: rgba(15, 23, 42, 0.1);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+      min-height: 100dvh;
+    }
+    .bg-theme-main { background-color: var(--bg-main); }
+    .bg-theme-surface { background-color: var(--bg-surface); }
+    .bg-theme-card { background-color: var(--bg-card); }
+    .text-theme-primary { color: var(--text-primary); }
+    .text-theme-secondary { color: var(--text-secondary); }
+    .border-theme { border-color: var(--border-subtle); }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .glass-nav {
+      background: rgba(8, 12, 11, 0.78);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    html.light-theme .glass-nav {
+      background: rgba(255, 255, 255, 0.85);
+      border-top: 1px solid rgba(15, 23, 42, 0.08);
+    }
+    .glass-player {
+      background: linear-gradient(135deg, rgba(16, 26, 22, 0.92), rgba(8, 12, 11, 0.95));
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+    }
+    html.light-theme .glass-player {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(236, 253, 245, 0.96));
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .emerald-gold-ring {
+      background: linear-gradient(135deg, #10B981 0%, #D4AF37 100%);
+      padding: 2.5px;
+    }
+    .gold-gradient-text {
+      background: linear-gradient(90deg, #10B981, #F5D061);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .arabic-text {
+      font-family: 'Amiri', 'Traditional Arabic', serif;
+      direction: rtl;
+      line-height: 2.15;
+    }
+
+    /* Range Slider Styling */
+    input[type="range"].pro-range {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.16);
+      outline: none;
+    }
+    html.light-theme input[type="range"].pro-range {
+      background: rgba(15,23,42,0.15);
+    }
+    input[type="range"].pro-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #10B981;
+      border: 2px solid #F5D061;
+      cursor: pointer;
+      box-shadow: 0 0 8px rgba(16,185,129,0.6);
+    }
+
+    /* Bubble Touch Effect */
+    .bubble-ring {
+      position: fixed;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 99999;
+      transform: translate(-50%, -50%) scale(0.2);
+      border: 1.5px solid rgba(16, 185, 129, 0.75);
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.22) 0%, rgba(16, 185, 129, 0.08) 60%, transparent 100%);
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.45);
+      animation: bubbleExpand 480ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes bubbleExpand {
+      0% { width: 16px; height: 16px; opacity: 0.95; transform: translate(-50%, -50%) scale(0.35); }
+      100% { width: 74px; height: 74px; opacity: 0; transform: translate(-50%, -50%) scale(1.25); }
+    }
+    .bubble-particle {
+      position: fixed;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 99999;
+      animation: particleFly 520ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes particleFly {
+      0% { opacity: 1; transform: translate(-50%, -50%) translate(0, 0) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -50%) translate(var(--dx), var(--dy)) scale(0.15); }
+    }
+
+    /* Smooth View Transition */
+    .fade-in { animation: fadeInUp 260ms ease-out; }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Skeleton Loader */
+    .skeleton {
+      background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0.04) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite;
+    }
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* Equalizer bars */
+    .eq-bar { animation: eqPulse 0.9s ease-in-out infinite alternate; }
+    .eq-bar:nth-child(2) { animation-delay: 0.2s; }
+    .eq-bar:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes eqPulse {
+      from { height: 4px; }
+      to { height: 14px; }
+    }
+  </style>
+</head>
+<body class="bg-theme-main text-theme-primary antialiased selection:bg-emerald-500/30">
+  <!-- App Root -->
+  <div id="app" class="min-h-screen w-full relative"></div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-[9999] flex flex-col gap-2 w-[92%] max-w-md pointer-events-none"></div>
+
+  <!-- Hidden Audio Engine -->
+  <audio id="quran-audio-el" preload="metadata" crossorigin="anonymous"></audio>
+
+  <script>
+  (() => {
+    'use strict';
+
+    // =========================================================================
+    // 1. SAFE STORAGE & UTILITIES
+    // =========================================================================
+    const safeStorage = {
+      get(key, fallback) {
+        try {
+          const raw = localStorage.getItem('qamp_' + key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) { return fallback; }
+      },
+      set(key, val) {
+        try { localStorage.setItem('qamp_' + key, JSON.stringify(val)); } catch (e) {}
+      }
+    };
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function formatTime(sec) {
+      if (!Number.isFinite(sec) || sec < 0) return '00:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      const h = Math.floor(m / 60);
+      if (h > 0) return `${h}:${String(m % 60).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function pad3(n) { return String(n).padStart(3, '0'); }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const colors = {
+        success: 'bg-emerald-950/95 border-emerald-500/60 text-emerald-100',
+        error: 'bg-red-950/95 border-red-500/60 text-red-100',
+        warning: 'bg-amber-950/95 border-amber-500/60 text-amber-100',
+        info: 'bg-zinc-900/95 border-emerald-500/40 text-white'
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto px-4 py-3 rounded-2xl border backdrop-blur-xl shadow-2xl text-xs sm:text-sm font-medium flex items-center gap-2.5 fade-in ${colors[type] || colors.info}`;
+      el.innerHTML = `<span class="w-2 h-2 rounded-full ${type === 'error' ? 'bg-red-400' : type === 'warning' ? 'bg-amber-400' : 'bg-emerald-400'} shrink-0"></span><span class="leading-snug">${escapeHtml(message)}</span>`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(-6px)';
+        el.style.transition = 'all 250ms ease';
+        setTimeout(() => el.remove(), 260);
+      }, 3400);
+    }
+
+    // =========================================================================
+    // 2. BUBBLE TOUCH EFFECT (SECTION 9)
+    // =========================================================================
+    function spawnBubbleEffect(x, y) {
+      if (!state.settings.bubbleEffect) return;
+      const ring = document.createElement('div');
+      ring.className = 'bubble-ring';
+      ring.style.left = x + 'px';
+      ring.style.top = y + 'px';
+      document.body.appendChild(ring);
+      setTimeout(() => ring.remove(), 500);
+
+      const palette = ['#10B981', '#D4AF37', '#FFFFFF', '#34D399', '#F5D061'];
+      const count = 7;
+      for (let i = 0; i < count; i++) {
+        const p = document.createElement('div');
+        p.className = 'bubble-particle';
+        const angle = (Math.PI * 2 * i) / count + (Math.random() * 0.45 - 0.22);
+        const dist = 24 + Math.random() * 28;
+        const size = 4 + Math.random() * 4;
+        const color = palette[i % palette.length];
+        p.style.left = x + 'px';
+        p.style.top = y + 'px';
+        p.style.width = size + 'px';
+        p.style.height = size + 'px';
+        p.style.background = color;
+        p.style.boxShadow = `0 0 8px ${color}`;
+        p.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+        p.style.setProperty('--dy', `${Math.sin(angle) * dist}px`);
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 540);
+      }
+    }
+
+    document.addEventListener('pointerdown', (e) => {
+      const target = e.target.closest('button, a, [data-action], input[type="range"], .interactive-card');
+      if (target) spawnBubbleEffect(e.clientX, e.clientY);
+    }, { passive: true });
+
+    // =========================================================================
+    // 3. COMPLETE 114 SURAH METADATA (KEMENAG RI STANDARD)
+    // =========================================================================
+    const SURAH_LIST = [
+      [1,"الفاتحة","Al-Fatihah","Pembukaan",7,"Makkiyah"],
+      [2,"البقرة","Al-Baqarah","Sapi Betina",286,"Madaniyah"],
+      [3,"آل عمران","Ali 'Imran","Keluarga Imran",200,"Madaniyah"],
+      [4,"النساء","An-Nisa'","Wanita",176,"Madaniyah"],
+      [5,"المائدة","Al-Ma'idah","Hidangan",120,"Madaniyah"],
+      [6,"الأنعام","Al-An'am","Binatang Ternak",165,"Makkiyah"],
+      [7,"الأعراف","Al-A'raf","Tempat Tertinggi",206,"Makkiyah"],
+      [8,"الأنفال","Al-Anfal","Rampasan Perang",75,"Madaniyah"],
+      [9,"التوبة","At-Taubah","Pengampunan",129,"Madaniyah"],
+      [10,"يونس","Yunus","Nabi Yunus",109,"Makkiyah"],
+      [11,"هود","Hud","Nabi Hud",123,"Makkiyah"],
+      [12,"يوسف","Yusuf","Nabi Yusuf",111,"Makkiyah"],
+      [13,"الرعد","Ar-Ra'd","Guruh",43,"Madaniyah"],
+      [14,"إبراهيم","Ibrahim","Nabi Ibrahim",52,"Makkiyah"],
+      [15,"الحجر","Al-Hijr","Hijr",99,"Makkiyah"],
+      [16,"النحل","An-Nahl","Lebah",128,"Makkiyah"],
+      [17,"الإسراء","Al-Isra'","Memperjalankan Malam Hari",111,"Makkiyah"],
+      [18,"الكهف","Al-Kahf","Goa",110,"Makkiyah"],
+      [19,"مريم","Maryam","Maryam",98,"Makkiyah"],
+      [20,"طه","Taha","Taha",135,"Makkiyah"],
+      [21,"الأنبياء","Al-Anbiya'","Para Nabi",112,"Makkiyah"],
+      [22,"الحج","Al-Hajj","Haji",78,"Madaniyah"],
+      [23,"المؤمنون","Al-Mu'minun","Orang-Orang Mukmin",118,"Makkiyah"],
+      [24,"النور","An-Nur","Cahaya",64,"Madaniyah"],
+      [25,"الفرقان","Al-Furqan","Pembeda",77,"Makkiyah"],
+      [26,"الشعراء","Asy-Syu'ara'","Para Penyair",227,"Makkiyah"],
+      [27,"النمل","An-Naml","Semut",93,"Makkiyah"],
+      [28,"القصص","Al-Qasas","Kisah-Kisah",88,"Makkiyah"],
+      [29,"العنكبوت","Al-'Ankabut","Laba-Laba",69,"Makkiyah"],
+      [30,"الروم","Ar-Rum","Romawi",60,"Makkiyah"],
+      [31,"لقمان","Luqman","Luqman",34,"Makkiyah"],
+      [32,"السجدة","As-Sajdah","Sajdah",30,"Makkiyah"],
+      [33,"الأحزاب","Al-Ahzab","Golongan Yang Bersekutu",73,"Madaniyah"],
+      [34,"سبأ","Saba'","Saba'",54,"Makkiyah"],
+      [35,"فاطر","Fatir","Maha Pencipta",45,"Makkiyah"],
+      [36,"يس","Yasin","Yasin",83,"Makkiyah"],
+      [37,"الصافات","As-Saffat","Barisan-Barisan",182,"Makkiyah"],
+      [38,"ص","Sad","Sad",88,"Makkiyah"],
+      [39,"الزمر","Az-Zumar","Rombongan",75,"Makkiyah"],
+      [40,"غافر","Gafir","Maha Pengampun",85,"Makkiyah"],
+      [41,"فصلت","Fussilat","Yang Dijelaskan",54,"Makkiyah"],
+      [42,"الشورى","Asy-Syura","Musyawarah",53,"Makkiyah"],
+      [43,"الزخرف","Az-Zukhruf","Perhiasan",89,"Makkiyah"],
+      [44,"الدخان","Ad-Dukhan","Kabut",59,"Makkiyah"],
+      [45,"الجاثية","Al-Jasiyah","Berlutut",37,"Makkiyah"],
+      [46,"الأحقاف","Al-Ahqaf","Bukit Pasir",35,"Makkiyah"],
+      [47,"محمد","Muhammad","Nabi Muhammad",38,"Madaniyah"],
+      [48,"الفتح","Al-Fath","Kemenangan",29,"Madaniyah"],
+      [49,"الحجرات","Al-Hujurat","Kamar-Kamar",18,"Madaniyah"],
+      [50,"ق","Qaf","Qaf",45,"Makkiyah"],
+      [51,"الذاريات","Az-Zariyat","Angin Yang Menerbangkan",60,"Makkiyah"],
+      [52,"الطور","At-Tur","Bukit Tursina",49,"Makkiyah"],
+      [53,"النجم","An-Najm","Bintang",62,"Makkiyah"],
+      [54,"القمر","Al-Qamar","Bulan",55,"Makkiyah"],
+      [55,"الرحمن","Ar-Rahman","Maha Pengasih",78,"Madaniyah"],
+      [56,"الواقعة","Al-Waqi'ah","Hari Kiamat",96,"Makkiyah"],
+      [57,"الحديد","Al-Hadid","Besi",29,"Madaniyah"],
+      [58,"المجادلة","Al-Mujadalah","Gugatan",22,"Madaniyah"],
+      [59,"الحشر","Al-Hasyr","Pengusiran",24,"Madaniyah"],
+      [60,"الممتحنة","Al-Mumtahanah","Wanita Yang Diuji",13,"Madaniyah"],
+      [61,"الصف","As-Saff","Barisan",14,"Madaniyah"],
+      [62,"الجمعة","Al-Jumu'ah","Jumat",11,"Madaniyah"],
+      [63,"المنافقون","Al-Munafiqun","Orang-Orang Munafik",11,"Madaniyah"],
+      [64,"التغابن","At-Tagabun","Pengungkapan Kesalahan",18,"Madaniyah"],
+      [65,"الطلاق","At-Talaq","Talak",12,"Madaniyah"],
+      [66,"التحريم","At-Tahrim","Pengharaman",12,"Madaniyah"],
+      [67,"الملك","Al-Mulk","Kerajaan",30,"Makkiyah"],
+      [68,"القلم","Al-Qalam","Pena",52,"Makkiyah"],
+      [69,"الحاقة","Al-Haqqah","Hari Kiamat",52,"Makkiyah"],
+      [70,"المعارج","Al-Ma'arij","Tempat Naik",44,"Makkiyah"],
+      [71,"نوح","Nuh","Nabi Nuh",28,"Makkiyah"],
+      [72,"الجن","Al-Jinn","Jin",28,"Makkiyah"],
+      [73,"المزمل","Al-Muzzammil","Orang Yang Berselimut",20,"Makkiyah"],
+      [74,"المدثر","Al-Muddassir","Orang Yang Berkemul",56,"Makkiyah"],
+      [75,"القيامة","Al-Qiyamah","Hari Kiamat",40,"Makkiyah"],
+      [76,"الإنسان","Al-Insan","Manusia",31,"Madaniyah"],
+      [77,"المرسلات","Al-Mursalat","Malaikat Yang Diutus",50,"Makkiyah"],
+      [78,"النبأ","An-Naba'","Berita Besar",40,"Makkiyah"],
+      [79,"النازعات","An-Nazi'at","Malaikat Yang Mencabut",46,"Makkiyah"],
+      [80,"عبس","'Abasa","Bermuka Masam",42,"Makkiyah"],
+      [81,"التكوير","At-Takwir","Penggulungan",29,"Makkiyah"],
+      [82,"الانفطار","Al-Infitar","Terbelah",19,"Makkiyah"],
+      [83,"المطففين","Al-Mutaffifin","Orang-Orang Curang",36,"Makkiyah"],
+      [84,"الانشقاق","Al-Insyiqaq","Terbelah",25,"Makkiyah"],
+      [85,"البروج","Al-Buruj","Gugusan Bintang",22,"Makkiyah"],
+      [86,"الطارق","At-Tariq","Yang Datang Di Malam Hari",17,"Makkiyah"],
+      [87,"الأعلى","Al-A'la","Maha Tinggi",19,"Makkiyah"],
+      [88,"الغاشية","Al-Gasyiyah","Hari Kiamat",26,"Makkiyah"],
+      [89,"الفجر","Al-Fajr","Fajar",30,"Makkiyah"],
+      [90,"البلد","Al-Balad","Negeri",20,"Makkiyah"],
+      [91,"الشمس","Asy-Syams","Matahari",15,"Makkiyah"],
+      [92,"الليل","Al-Lail","Malam",21,"Makkiyah"],
+      [93,"الضحى","Ad-Duha","Duha",11,"Makkiyah"],
+      [94,"الشرح","Asy-Syarh","Lapang",8,"Makkiyah"],
+      [95,"التين","At-Tin","Buah Tin",8,"Makkiyah"],
+      [96,"العلق","Al-'Alaq","Segumpal Darah",19,"Makkiyah"],
+      [97,"القدر","Al-Qadr","Kemuliaan",5,"Makkiyah"],
+      [98,"البينة","Al-Bayyinah","Bukti Nyata",8,"Madaniyah"],
+      [99,"الزلزلة","Az-Zalzalah","Guncangan",8,"Madaniyah"],
+      [100,"العاديات","Al-'Adiyat","Kuda Yang Berlari Kencang",11,"Makkiyah"],
+      [101,"القارعة","Al-Qari'ah","Hari Kiamat",11,"Makkiyah"],
+      [102,"التكاثر","At-Takasur","Bermegah-Megahan",8,"Makkiyah"],
+      [103,"العصر","Al-'Asr","Asar",3,"Makkiyah"],
+      [104,"الهمزة","Al-Humazah","Pengumpat",9,"Makkiyah"],
+      [105,"الفيل","Al-Fil","Gajah",5,"Makkiyah"],
+      [106,"قريش","Quraisy","Quraisy",4,"Makkiyah"],
+      [107,"الماعون","Al-Ma'un","Barang Yang Berguna",7,"Makkiyah"],
+      [108,"الكوثر","Al-Kausar","Pemberian Yang Banyak",3,"Makkiyah"],
+      [109,"الكافرون","Al-Kafirun","Orang-Orang Kafir",6,"Makkiyah"],
+      [110,"النصر","An-Nasr","Pertolongan",3,"Madaniyah"],
+      [111,"المسد","Al-Lahab","Api Yang Bergejolak",5,"Makkiyah"],
+      [112,"الإخلاص","Al-Ikhlas","Ikhlas",4,"Makkiyah"],
+      [113,"الفلق","Al-Falaq","Subuh",5,"Makkiyah"],
+      [114,"الناس","An-Nas","Manusia",6,"Makkiyah"]
+    ].map(([number, arabic, latin, meaning, ayahs, type]) => ({ number, arabic, latin, meaning, ayahs, type }));
+
+    // =========================================================================
+    // 4. VERIFIED QARI CATALOG (LEGITIMATE PUBLIC AUDIO SOURCES)
+    // =========================================================================
+    const DEFAULT_QARIS = [
+      {
+        id: 'alafasy', name: 'Mishary Rashid Alafasy', country: 'Kuwait', region: 'Internasional',
+        bio: 'Imam Masjid Agung Kuwait dengan suara merdu, jernih, dan sangat populer di seluruh dunia.',
+        listeners: '18.4 Jt', tags: ['populer', 'internasional'],
+        initials: 'MA', gradient: 'from-emerald-600 to-teal-900',
+        audioUrl: (s) => `https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/${s}.mp3`,
+        equranKey: '05'
+      },
+      {
+        id: 'sudais', name: 'Abdul Rahman Al-Sudais', country: 'Arab Saudi', region: 'Arab Saudi',
+        bio: 'Imam dan Khatib Masjidil Haram Makkah dengan ciri khas bacaan penuh wibawa dan khusyuk.',
+        listeners: '16.2 Jt', tags: ['populer', 'saudi'],
+        initials: 'AS', gradient: 'from-amber-600 to-yellow-900',
+        audioUrl: (s) => `https://cdn.islamic.network/quran/audio-surah/128/ar.abdurrahmaansudais/${s}.mp3`,
+        equranKey: '03'
+      },
+      {
+        id: 'shuraim', name: 'Saud Al-Shuraim', country: 'Arab Saudi', region: 'Arab Saudi',
+        bio: 'Ulama dan mantan Imam Masjidil Haram dengan tilawah tegas, cepat teratur, dan menyentuh hati.',
+        listeners: '12.1 Jt', tags: ['populer', 'saudi'],
+        initials: 'SS', gradient: 'from-emerald-700 to-zinc-900',
+        audioUrl: (s) => `https://cdn.islamic.network/quran/audio-surah/128/ar.saoodshuraym/${s}.mp3`
+      },
+      {
+        id: 'dosari', name: 'Yasser Al-Dosari', country: 'Arab Saudi', region: 'Arab Saudi',
+        bio: 'Imam Masjidil Haram Makkah dengan irama emosional yang menenangkan jiwa.',
+        listeners: '14.8 Jt', tags: ['populer', 'saudi', 'baru'],
+        initials: 'YD', gradient: 'from-teal-600 to-emerald-950',
+        audioUrl: (s) => `https://server11.mp3quran.net/yasser/${pad3(s)}.mp3`,
+        equranKey: '06'
+      },
+      {
+        id: 'muaiqly', name: 'Maher Al-Muaiqly', country: 'Arab Saudi', region: 'Arab Saudi',
+        bio: 'Imam Masjidil Haram dengan lantunan lembut, stabil, dan sangat nyaman untuk murajaah.',
+        listeners: '15.5 Jt', tags: ['populer', 'saudi'],
+        initials: 'MM', gradient: 'from-yellow-600 to-emerald-950',
+        audioUrl: (s) => `https://cdn.islamic.network/quran/audio-surah/128/ar.mahermuaiqly/${s}.mp3`
+      },
+      {
+        id: 'juhany', name: 'Abdullah Awad Al-Juhany', country: 'Arab Saudi', region: 'Arab Saudi',
+        bio: 'Imam Masjidil Haram dengan suara lantang, fasih, dan tajwid yang sangat terjaga.',
+        listeners: '8.7 Jt', tags: ['saudi'],
+        initials: 'AJ', gradient: 'from-emerald-800 to-stone-900',
+        audioUrl: (s) => `https://server13.mp3quran.net/jhn/${pad3(s)}.mp3`,
+        equranKey: '01'
+      },
+      {
+        id: 'baleela', name: 'Bandar Baleela', country: 'Arab Saudi', region: 'Arab Saudi',
+        bio: 'Imam Masjidil Haram Makkah yang dikenal dengan ketenangan dan kejernihan makhrajnya.',
+        listeners: '7.4 Jt', tags: ['saudi', 'baru'],
+        initials: 'BB', gradient: 'from-amber-700 to-zinc-900',
+        audioUrl: (s) => `https://server6.mp3quran.net/balilah/${pad3(s)}.mp3`
+      },
+      {
+        id: 'islam_sobhi', name: 'Islam Sobhi', country: 'Mesir', region: 'Internasional',
+        bio: 'Qari muda berbakat asal Mesir dengan gaya bacaan syahdu yang sangat digemari generasi muda.',
+        listeners: '11.3 Jt', tags: ['populer', 'baru', 'internasional'],
+        initials: 'IS', gradient: 'from-cyan-700 to-emerald-950',
+        audioUrl: (s) => `https://server14.mp3quran.net/islam/Rewayat-Hafs-A-n-Assem/${pad3(s)}.mp3`
+      },
+      {
+        id: 'omar_hisham', name: 'Omar Hisham Al-Arabi', country: 'Mesir', region: 'Internasional',
+        bio: 'Qari dengan gaya bacaan khas yang mendalam dan penuh penghayatan untuk relaksasi malam.',
+        listeners: '9.2 Jt', tags: ['baru', 'internasional'],
+        initials: 'OH', gradient: 'from-emerald-600 to-slate-900',
+        audioUrl: (s) => `https://server16.mp3quran.net/o_hisham/${pad3(s)}.mp3`
+      },
+      {
+        id: 'luhaidan', name: 'Muhammad Al-Luhaidan', country: 'Arab Saudi', region: 'Arab Saudi',
+        bio: 'Qari dan hakim asal Riyadh dengan ciri khas suara haru yang menggugah hati.',
+        listeners: '9.8 Jt', tags: ['saudi'],
+        initials: 'ML', gradient: 'from-yellow-700 to-zinc-900',
+        audioUrl: (s) => `https://server8.mp3quran.net/lhdan/${pad3(s)}.mp3`
+      },
+      {
+        id: 'rifai', name: 'Hani Ar-Rifai', country: 'Arab Saudi', region: 'Arab Saudi',
+        bio: 'Imam Masjid Anani Jeddah dengan bacaan penuh kekhusyukan dan kelembutan.',
+        listeners: '6.5 Jt', tags: ['saudi'],
+        initials: 'HR', gradient: 'from-teal-700 to-zinc-900',
+        audioUrl: (s) => `https://cdn.islamic.network/quran/audio-surah/128/ar.hanirifai/${s}.mp3`
+      },
+      {
+        id: 'husary', name: 'Mahmoud Khalil Al-Husary', country: 'Mesir', region: 'Internasional',
+        bio: 'Syaikhul Maqari Mesir, rujukan utama tajwid dan hafalan Al-Qur\'an di seluruh dunia.',
+        listeners: '13.9 Jt', tags: ['populer', 'internasional'],
+        initials: 'MH', gradient: 'from-amber-600 to-emerald-950',
+        audioUrl: (s) => `https://cdn.islamic.network/quran/audio-surah/128/ar.husary/${s}.mp3`
+      },
+      {
+        id: 'abdulbasit', name: 'Abdul Basit Abdul Samad', country: 'Mesir', region: 'Internasional',
+        bio: 'Legenda qari dunia dengan napas panjang dan lantunan murottal klasik yang abadi.',
+        listeners: '14.1 Jt', tags: ['internasional'],
+        initials: 'AB', gradient: 'from-emerald-700 to-amber-950',
+        audioUrl: (s) => `https://cdn.islamic.network/quran/audio-surah/128/ar.abdulbasitmurattal/${s}.mp3`
+      },
+      {
+        id: 'ajamy', name: 'Ahmed ibn Ali Al-Ajamy', country: 'Arab Saudi', region: 'Arab Saudi',
+        bio: 'Qari asal Khobar Arab Saudi dengan karakter suara kuat, merdu, dan berwibawa.',
+        listeners: '8.9 Jt', tags: ['saudi'],
+        initials: 'AA', gradient: 'from-teal-800 to-zinc-900',
+        audioUrl: (s) => `https://cdn.islamic.network/quran/audio-surah/128/ar.ahmedajamy/${s}.mp3`
+      }
+    ];
+
+    // =========================================================================
+    // 5. AMBIENT SOUND ENGINE (WEB AUDIO API PROCEDURAL SYNTHESIS - SECTION 6)
+    // =========================================================================
+    const AMBIENT_SOUNDS = [
+      { id: 'none', name: 'Tanpa Suara', icon: 'volume-x', desc: 'Matikan semua suara latar', type: 'none' },
+      { id: 'rain', name: 'Hujan', icon: 'cloud-rain', desc: 'Rintik hujan lembut menenangkan', type: 'rain' },
+      { id: 'birds', name: 'Burung Berkicau', icon: 'bird', desc: 'Kicau burung pagi di taman', type: 'birds' },
+      { id: 'campfire', name: 'Api Unggun', icon: 'flame', desc: 'Gemeretak kayu api unggun hangat', type: 'campfire' },
+      { id: 'ocean', name: 'Ombak Laut', icon: 'waves', desc: 'Deburan ombak pantai berirama', type: 'ocean' },
+      { id: 'wind', name: 'Angin', icon: 'wind', desc: 'Hembusan angin pegunungan sejuk', type: 'wind' },
+      { id: 'cat', name: 'Kucing', icon: 'heart', desc: 'Dengkuran halus yang menenangkan', type: 'cat' },
+      { id: 'owl', name: 'Burung Hantu', icon: 'moon', desc: 'Suasana malam tenang dengan burung hantu', type: 'owl' },
+      { id: 'river', name: 'Suara Sungai', icon: 'droplets', desc: 'Gemericik aliran air sungai jernih', type: 'river' },
+      { id: 'whale', name: 'Paus', icon: 'music', desc: 'Gema dalam samudra yang damai', type: 'whale' },
+      { id: 'crickets', name: 'Jangkrik', icon: 'sparkles', desc: 'Nyanyian jangkrik di malam sunyi', type: 'crickets' },
+      { id: 'storm', name: 'Badai Petir', icon: 'cloud-lightning', desc: 'Hujan deras dengan gemuruh jauh', type: 'storm' },
+      { id: 'thunder', name: 'Guntur', icon: 'zap', desc: 'Gemuruh guntur lembut di kejauhan', type: 'thunder' },
+      { id: 'train', name: 'Kereta', icon: 'train-front', desc: 'Ritme lembut perjalanan kereta malam', type: 'train' },
+      { id: 'forest', name: 'Hutan Malam', icon: 'trees', desc: 'Desir dedaunan hutan yang syahdu', type: 'forest' }
+    ];
+
+    class AmbientSoundEngine {
+      constructor() {
+        this.ctx = null;
+        this.nodes = {};
+        this.intervals = {};
+      }
+      ensureCtx() {
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) this.ctx = new AC();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+        return this.ctx;
+      }
+      createNoiseBuffer(ctx, type = 'white') {
+        const len = ctx.sampleRate * 3;
+        const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+        const data = buf.getChannelData(0);
+        let b0 = 0, b1 = 0, b2 = 0, lastOut = 0;
+        for (let i = 0; i < len; i++) {
+          const white = Math.random() * 2 - 1;
+          if (type === 'pink') {
+            b0 = 0.99765 * b0 + white * 0.0990460;
+            b1 = 0.96300 * b1 + white * 0.2965164;
+            b2 = 0.57000 * b2 + white * 1.0526913;
+            data[i] = (b0 + b1 + b2 + white * 0.1848) * 0.08;
+          } else if (type === 'brown') {
+            lastOut = (lastOut + 0.02 * white) / 1.02;
+            data[i] = lastOut * 2.6;
+          } else {
+            data[i] = white * 0.25;
+          }
+        }
+        return buf;
+      }
+      start(id, volume = 0.45) {
+        if (id === 'none') { this.stopAll(); return; }
+        this.stop(id);
+        const ctx = this.ensureCtx();
+        if (!ctx) return;
+
+        const master = ctx.createGain();
+        master.gain.value = volume;
+        master.connect(ctx.destination);
+        const activeNodes = [master];
+
+        const addNoise = (nType, filterType, freq, q = 1, lfoHz = 0, lfoDepth = 0) => {
+          const src = ctx.createBufferSource();
+          src.buffer = this.createNoiseBuffer(ctx, nType);
+          src.loop = true;
+          const filter = ctx.createBiquadFilter();
+          filter.type = filterType;
+          filter.frequency.value = freq;
+          filter.Q.value = q;
+          src.connect(filter);
+          filter.connect(master);
+          if (lfoHz > 0) {
+            const lfo = ctx.createOscillator();
+            const lfoGain = ctx.createGain();
+            lfo.frequency.value = lfoHz;
+            lfoGain.gain.value = lfoDepth;
+            lfo.connect(lfoGain);
+            lfoGain.connect(filter.frequency);
+            lfo.start();
+            activeNodes.push(lfo, lfoGain);
+          }
+          src.start();
+          activeNodes.push(src, filter);
+        };
+
+        if (id === 'rain') {
+          addNoise('pink', 'bandpass', 1100, 0.7);
+          addNoise('white', 'highpass', 3200, 0.5);
+        } else if (id === 'ocean') {
+          addNoise('brown', 'lowpass', 380, 0.8, 0.14, 220);
+        } else if (id === 'wind' || id === 'forest') {
+          addNoise('pink', 'bandpass', id === 'wind' ? 420 : 750, 2.2, 0.18, 180);
+        } else if (id === 'river') {
+          addNoise('pink', 'bandpass', 900, 1.1, 0.35, 160);
+        } else if (id === 'campfire') {
+          addNoise('brown', 'lowpass', 220, 0.9);
+          this.intervals[id] = setInterval(() => {
+            if (!this.ctx || !this.nodes[id]) return;
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.value = 1400 + Math.random() * 2400;
+            g.gain.setValueAtTime(0.08 * volume, ctx.currentTime);
+            g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.045);
+            osc.connect(g); g.connect(ctx.destination);
+            osc.start(); osc.stop(ctx.currentTime + 0.05);
+          }, 260);
+        } else if (id === 'birds') {
+          addNoise('pink', 'highpass', 2200, 0.6);
+          this.intervals[id] = setInterval(() => {
+            if (!this.ctx || !this.nodes[id]) return;
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'sine';
+            const f = 2200 + Math.random() * 1400;
+            osc.frequency.setValueAtTime(f, ctx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(f * 1.32, ctx.currentTime + 0.12);
+            osc.frequency.exponentialRampToValueAtTime(f * 0.92, ctx.currentTime + 0.24);
+            g.gain.setValueAtTime(0.001, ctx.currentTime);
+            g.gain.linearRampToValueAtTime(0.11 * volume, ctx.currentTime + 0.05);
+            g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.26);
+            osc.connect(g); g.connect(ctx.destination);
+            osc.start(); osc.stop(ctx.currentTime + 0.28);
+          }, 1900);
+        } else if (id === 'crickets') {
+          this.intervals[id] = setInterval(() => {
+            if (!this.ctx || !this.nodes[id]) return;
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.value = 4150 + Math.random() * 180;
+            g.gain.setValueAtTime(0.05 * volume, ctx.currentTime);
+            g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.16);
+            osc.connect(g); g.connect(ctx.destination);
+            osc.start(); osc.stop(ctx.currentTime + 0.18);
+          }, 680);
+        } else if (id === 'cat') {
+          const osc = ctx.createOscillator();
+          const lfo = ctx.createOscillator();
+          const lfoG = ctx.createGain();
+          osc.type = 'sawtooth'; osc.frequency.value = 28;
+          const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 95;
+          lfo.frequency.value = 0.45; lfoG.gain.value = 0.25;
+          lfo.connect(lfoG); lfoG.connect(master.gain);
+          osc.connect(f); f.connect(master);
+          osc.start(); lfo.start();
+          activeNodes.push(osc, f, lfo, lfoG);
+        } else if (id === 'owl') {
+          addNoise('brown', 'lowpass', 240, 0.7);
+          this.intervals[id] = setInterval(() => {
+            if (!this.ctx || !this.nodes[id]) return;
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(420, ctx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(340, ctx.currentTime + 0.55);
+            g.gain.setValueAtTime(0.001, ctx.currentTime);
+            g.gain.linearRampToValueAtTime(0.14 * volume, ctx.currentTime + 0.1);
+            g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.6);
+            osc.connect(g); g.connect(ctx.destination);
+            osc.start(); osc.stop(ctx.currentTime + 0.65);
+          }, 4200);
+        } else if (id === 'whale') {
+          const osc = ctx.createOscillator();
+          const lfo = ctx.createOscillator();
+          const lfoG = ctx.createGain();
+          osc.type = 'sine'; osc.frequency.value = 175;
+          lfo.frequency.value = 0.15; lfoG.gain.value = 48;
+          lfo.connect(lfoG); lfoG.connect(osc.frequency);
+          osc.connect(master);
+          osc.start(); lfo.start();
+          activeNodes.push(osc, lfo, lfoG);
+        } else if (id === 'storm' || id === 'thunder') {
+          if (id === 'storm') addNoise('pink', 'bandpass', 950, 0.6);
+          addNoise('brown', 'lowpass', 140, 0.9, 0.09, 60);
+        } else if (id === 'train') {
+          addNoise('brown', 'lowpass', 260, 0.8, 1.4, 90);
+        }
+
+        this.nodes[id] = { master, activeNodes };
+      }
+      setVolume(id, volume) {
+        if (this.nodes[id]) this.nodes[id].master.gain.value = volume;
+      }
+      stop(id) {
+        if (this.intervals[id]) { clearInterval(this.intervals[id]); delete this.intervals[id]; }
+        if (this.nodes[id]) {
+          this.nodes[id].activeNodes.forEach(n => {
+            try { if (n.stop) n.stop(); n.disconnect(); } catch (e) {}
+          });
+          delete this.nodes[id];
+        }
+      }
+      stopAll() {
+        Object.keys(this.nodes).forEach(id => this.stop(id));
+      }
+      playAdhanChime(volume = 0.7, style = 'makkah') {
+        const ctx = this.ensureCtx();
+        if (!ctx) return;
+        const notes = style === 'madinah' ? [293.66, 329.63, 392.0, 440.0, 392.0] : [261.63, 311.13, 349.23, 392.0, 349.23];
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.value = freq;
+          const t = ctx.currentTime + idx * 0.42;
+          g.gain.setValueAtTime(0.001, t);
+          g.gain.linearRampToValueAtTime(0.22 * volume, t + 0.08);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.65);
+          osc.connect(g); g.connect(ctx.destination);
+          osc.start(t); osc.stop(t + 0.68);
+        });
+      }
+    }
+    const ambientEngine = new AmbientSoundEngine();
+
+    // =========================================================================
+    // 6. APPLICATION STATE (WITH PERSISTENCE + STRICT AUTH/ADMIN GATE)
+    // =========================================================================
+    const PRESET_CITIES = [
+      { name: 'Semarang, Jawa Tengah', lat: -6.9932, lng: 110.4203, tz: 'Asia/Jakarta' },
+      { name: 'Jakarta, DKI Jakarta', lat: -6.2088, lng: 106.8456, tz: 'Asia/Jakarta' },
+      { name: 'Bandung, Jawa Barat', lat: -6.9175, lng: 107.6191, tz: 'Asia/Jakarta' },
+      { name: 'Surabaya, Jawa Timur', lat: -7.2575, lng: 112.7521, tz: 'Asia/Jakarta' },
+      { name: 'Yogyakarta, DIY', lat: -7.7956, lng: 110.3695, tz: 'Asia/Jakarta' },
+      { name: 'Makassar, Sulawesi Selatan', lat: -5.1477, lng: 119.4327, tz: 'Asia/Makassar' },
+      { name: 'Medan, Sumatera Utara', lat: 3.5952, lng: 98.6722, tz: 'Asia/Jakarta' },
+      { name: 'Makkah, Arab Saudi', lat: 21.4225, lng: 39.8262, tz: 'Asia/Riyadh' },
+      { name: 'Madinah, Arab Saudi', lat: 24.5247, lng: 39.5692, tz: 'Asia/Riyadh' },
+      { name: 'Kuala Lumpur, Malaysia', lat: 3.1390, lng: 101.6869, tz: 'Asia/Kuala_Lumpur' }
+    ];
+
+    const DEFAULT_USERS = [
+      {
+        id: 'usr-admin-01', full_name: 'Admin Muslim Pro', email: 'admin@quranaudio.pro',
+        password: 'Admin123!', role: 'ADMIN', approval_status: 'APPROVED', email_verified: true,
+        created_at: '2026-12-01T08:00:00Z', approved_at: '2026-12-01T08:00:00Z', approved_by: 'SYSTEM'
+      },
+      {
+        id: 'usr-demo-02', full_name: 'Ahmad Fauzi', email: 'user@quranaudio.pro',
+        password: 'User123!', role: 'USER', approval_status: 'APPROVED', email_verified: true,
+        created_at: '2026-12-10T09:15:00Z', approved_at: '2026-12-10T10:00:00Z', approved_by: 'Admin Muslim Pro'
+      },
+      {
+        id: 'usr-pending-03', full_name: 'Siti Aminah', email: 'siti.aminah@example.com',
+        password: 'User123!', role: 'USER', approval_status: 'PENDING', email_verified: true,
+        created_at: '2026-12-25T14:20:00Z', approved_at: null, approved_by: null
+      },
+      {
+        id: 'usr-rejected-04', full_name: 'Budi Santoso', email: 'budi.test@example.com',
+        password: 'User123!', role: 'USER', approval_status: 'REJECTED', email_verified: true,
+        created_at: '2026-12-24T11:05:00Z', approved_at: null, approved_by: 'Admin Muslim Pro'
+      }
+    ];
+
+    const state = {
+      // Auth & Users (Section 18)
+      users: safeStorage.get('users', DEFAULT_USERS),
+      currentUserId: safeStorage.get('currentUserId', null),
+      authView: 'login', // login | register | forgot | verify
+      pendingVerifyEmail: null,
+      emailOutbox: safeStorage.get('emailOutbox', [
+        { id: 'em-1', to: 'user@quranaudio.pro', subject: 'Akun Disetujui', body: 'Selamat! Akun QURAN AUDIO – MUSLIM PRO Anda telah disetujui oleh admin. Silakan login menggunakan email dan password yang telah didaftarkan.', sentAt: '2026-12-10 10:00' }
+      ]),
+      adminLogs: safeStorage.get('adminLogs', [
+        { id: 'log-1', actor: 'Admin Muslim Pro', action: 'Menyetujui akun user@quranaudio.pro', time: '2026-12-10 10:00' }
+      ]),
+      supabaseConfig: safeStorage.get('supabaseConfig', { url: '', anonKey: '', enabled: false }),
+
+      // Navigation & Modals
+      tab: 'home', // home | qari | playlist | settings | search | surah_list | reader | ambient | prayer | admin
+      selectedQariId: null,
+      selectedSurahNum: 1,
+      readerData: null,
+      readerLoading: false,
+      readerError: null,
+      readerNightMode: true,
+      fullPlayerOpen: false,
+      queueDrawerOpen: false,
+      modal: null, // { type: 'add_playlist' | 'create_playlist' | 'city_picker' | 'monthly_prayer' | 'add_qari' | 'supabase_config', data: ... }
+
+      // Catalogs
+      qaris: safeStorage.get('qaris_custom', DEFAULT_QARIS).map(q => {
+        const def = DEFAULT_QARIS.find(d => d.id === q.id);
+        return def ? { ...q, audioUrl: def.audioUrl } : { ...q, audioUrl: (s) => q.customServer ? `${q.customServer}${pad3(s)}.mp3` : `https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/${s}.mp3` };
+      }),
+      favoriteQariIds: safeStorage.get('favQaris', ['alafasy', 'dosari', 'sudais']),
+      recentSurahs: safeStorage.get('recentSurahs', [
+        { surah: 1, qariId: 'alafasy', plays: 5 },
+        { surah: 36, qariId: 'dosari', plays: 4 },
+        { surah: 55, qariId: 'islam_sobhi', plays: 3 },
+        { surah: 67, qariId: 'muaiqly', plays: 6 }
+      ]),
+      bookmarks: safeStorage.get('bookmarks', []),
+      downloads: safeStorage.get('downloads', []),
+      banners: safeStorage.get('banners', [
+        { id: 'b1', title: 'Murottal Pengantar Tidur', subtitle: 'Al-Mulk & Ar-Rahman dengan suara hujan lembut', surah: 67, qariId: 'islam_sobhi' },
+        { id: 'b2', title: 'Jumat Berkah: Al-Kahfi', subtitle: 'Dengarkan surat Al-Kahfi bersama Syaikh Yasser Al-Dosari', surah: 18, qariId: 'dosari' }
+      ]),
+
+      // Audio Player State
+      player: {
+        qariId: safeStorage.get('lastPlayer', { qariId: 'alafasy', surah: 1, time: 0 }).qariId,
+        surah: safeStorage.get('lastPlayer', { qariId: 'alafasy', surah: 1, time: 0 }).surah,
+        isPlaying: false,
+        isLoading: false,
+        currentTime: safeStorage.get('lastPlayer', { qariId: 'alafasy', surah: 1, time: 0 }).time || 0,
+        duration: 0,
+        repeatMode: 'off', // off | one | all
+        shuffle: false,
+        speed: 1.0,
+        volume: 0.9,
+        activeAyah: null,
+        queue: [1, 36, 55, 56, 67, 112, 113, 114]
+      },
+
+      // Ambient Sound State
+      ambient: safeStorage.get('ambient', {
+        active: {}, // { rain: 0.45 }
+        downloaded: ['rain', 'ocean', 'birds', 'campfire'],
+        search: ''
+      }),
+
+      // Playlists State
+      playlists: safeStorage.get('playlists', [
+        { id: 'pl-fav', name: 'Favorit', preset: true, icon: 'heart', items: [{ surah: 1, qariId: 'alafasy' }, { surah: 55, qariId: 'islam_sobhi' }] },
+        { id: 'pl-sleep', name: 'Tidur', preset: true, icon: 'moon', items: [{ surah: 67, qariId: 'dosari' }, { surah: 56, qariId: 'muaiqly' }] },
+        { id: 'pl-study', name: 'Belajar', preset: true, icon: 'book-open', items: [{ surah: 20, qariId: 'husary' }, { surah: 94, qariId: 'alafasy' }] },
+        { id: 'pl-activity', name: 'Aktivitas', preset: true, icon: 'sun', items: [{ surah: 18, qariId: 'sudais' }, { surah: 36, qariId: 'shuraim' }] }
+      ]),
+      selectedPlaylistId: 'pl-fav',
+
+      // Prayer Times & Adhan State
+      prayer: {
+        location: safeStorage.get('prayerLoc', PRESET_CITIES[0]),
+        method: safeStorage.get('prayerMethod', 20), // 20 = Kemenag RI
+        school: safeStorage.get('prayerSchool', 0), // 0 = Syafi'i, 1 = Hanafi
+        timings: null,
+        hijri: null,
+        monthly: null,
+        loading: false,
+        nextPrayer: null,
+        countdown: '--:--:--',
+        lastTriggeredKey: null
+      },
+      adhan: safeStorage.get('adhan', {
+        voice: 'makkah',
+        volume: 0.8,
+        preReminderMin: 10,
+        silentMode: false,
+        enabled: { Fajr: true, Dhuhr: true, Asr: true, Maghrib: true, Isha: true },
+        notifPermission: typeof Notification !== 'undefined' ? Notification.permission : 'unsupported'
+      }),
+
+      // Search & Filters
+      qariFilter: 'all',
+      qariSearch: '',
+      surahFilter: 'all',
+      surahSearch: '',
+      universalSearch: '',
+      universalCat: 'all',
+      adminTab: 'users',
+      adminUserSearch: '',
+      adminUserFilter: 'ALL',
+
+      // Settings
+      settings: safeStorage.get('settings', {
+        language: 'id',
+        theme: 'dark',
+        arabicFontSize: 28,
+        showTranslation: true,
+        showLatin: true,
+        bubbleEffect: true,
+        autoResume: true
+      })
+    };
+
+    function getCurrentUser() {
+      if (!state.currentUserId) return null;
+      return state.users.find(u => u.id === state.currentUserId) || null;
+    }
+    function getQari(id) {
+      return state.qaris.find(q => q.id === id) || state.qaris[0];
+    }
+    function getSurah(num) {
+      return SURAH_LIST.find(s => s.number === Number(num)) || SURAH_LIST[0];
+    }
+    function saveUsers() { safeStorage.set('users', state.users); }
+    function saveSettings() { safeStorage.set('settings', state.settings); }
+
+    function applyTheme() {
+      const html = document.documentElement;
+      if (state.settings.theme === 'light') {
+        html.classList.add('light-theme');
+        html.classList.remove('dark');
+      } else {
+        html.classList.remove('light-theme');
+        html.classList.add('dark');
+      }
+    }
+    applyTheme();
+
+    // =========================================================================
+    // 7. AUDIO PLAYER ENGINE (REAL LEGITIMATE STREAMING + MEDIA SESSION)
+    // =========================================================================
+    const audioEl = document.getElementById('quran-audio-el');
+
+    function playSurah(surahNum, qariId = state.player.qariId, autoPlay = true) {
+      const user = getCurrentUser();
+      if (!user || user.approval_status !== 'APPROVED') {
+        showToast('Akses audio terkunci sampai akun disetujui admin.', 'warning');
+        return;
+      }
+      const qari = getQari(qariId);
+      const surah = getSurah(surahNum);
+      state.player.qariId = qari.id;
+      state.player.surah = surah.number;
+      state.player.isLoading = true;
+      state.player.activeAyah = null;
+
+      // Track recent & frequency
+      const existing = state.recentSurahs.find(r => r.surah === surah.number && r.qariId === qari.id);
+      if (existing) {
+        existing.plays = (existing.plays || 1) + 1;
+        state.recentSurahs = [existing, ...state.recentSurahs.filter(r => r !== existing)];
+      } else {
+        state.recentSurahs = [{ surah: surah.number, qariId: qari.id, plays: 1 }, ...state.recentSurahs].slice(0, 12);
+      }
+      safeStorage.set('recentSurahs', state.recentSurahs);
+
+      const url = qari.audioUrl(surah.number);
+      audioEl.src = url;
+      audioEl.playbackRate = state.player.speed;
+      audioEl.volume = state.player.volume;
+
+      if (autoPlay) {
+        audioEl.play().then(() => {
+          state.player.isPlaying = true;
+          state.player.isLoading = false;
+          updateMediaSession(surah, qari);
+          renderPlayerBars();
+        }).catch(() => {
+          // Fallback to Islamic Network Alafasy if reciter server fails
+          if (!url.includes('cdn.islamic.network')) {
+            audioEl.src = `https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/${surah.number}.mp3`;
+            audioEl.play().then(() => {
+              state.player.isPlaying = true;
+              state.player.isLoading = false;
+              showToast(`Memutar ${surah.latin} (sumber cadangan CDN)`, 'info');
+              renderPlayerBars();
+            }).catch(() => {
+              state.player.isPlaying = false;
+              state.player.isLoading = false;
+              showToast('Gagal memutar audio. Periksa koneksi internet Anda.', 'error');
+              renderPlayerBars();
+            });
+          } else {
+            state.player.isPlaying = false;
+            state.player.isLoading = false;
+            showToast('Klik Play kembali untuk memulai audio.', 'info');
+            renderPlayerBars();
+          }
+        });
+      }
+      render();
+    }
+
+    function playSingleAyahAudio(url, ayahNum) {
+      if (!url) { showToast('Audio ayat belum tersedia untuk qari ini.', 'warning'); return; }
+      state.player.activeAyah = ayahNum;
+      audioEl.src = url;
+      audioEl.playbackRate = state.player.speed;
+      audioEl.volume = state.player.volume;
+      audioEl.play().then(() => {
+        state.player.isPlaying = true;
+        render();
+      }).catch(() => showToast('Gagal memutar audio ayat.', 'error'));
+    }
+
+    function togglePlayPause() {
+      if (!audioEl.src) {
+        playSurah(state.player.surah, state.player.qariId, true);
+        return;
+      }
+      if (audioEl.paused) {
+        audioEl.play().then(() => {
+          state.player.isPlaying = true;
+          renderPlayerBars();
+        }).catch(() => showToast('Gagal melanjutkan audio.', 'error'));
+      } else {
+        audioEl.pause();
+        state.player.isPlaying = false;
+        renderPlayerBars();
+      }
+    }
+
+    function playNextSurah() {
+      let nextNum;
+      if (state.player.shuffle) {
+        nextNum = Math.floor(Math.random() * 114) + 1;
+      } else {
+        const idx = state.player.queue.indexOf(state.player.surah);
+        if (idx >= 0 && idx < state.player.queue.length - 1) {
+          nextNum = state.player.queue[idx + 1];
+        } else {
+          nextNum = state.player.surah >= 114 ? 1 : state.player.surah + 1;
+        }
+      }
+      playSurah(nextNum, state.player.qariId, true);
+    }
+
+    function playPrevSurah() {
+      const prevNum = state.player.surah <= 1 ? 114 : state.player.surah - 1;
+      playSurah(prevNum, state.player.qariId, true);
+    }
+
+    function updateMediaSession(surah, qari) {
+      if ('mediaSession' in navigator) {
+        try {
+          navigator.mediaSession.metadata = new MediaMetadata({
+            title: `${surah.number}. ${surah.latin} (${surah.arabic})`,
+            artist: qari.name,
+            album: 'QURAN AUDIO – MUSLIM PRO'
+          });
+          navigator.mediaSession.setActionHandler('play', togglePlayPause);
+          navigator.mediaSession.setActionHandler('pause', togglePlayPause);
+          navigator.mediaSession.setActionHandler('nexttrack', playNextSurah);
+          navigator.mediaSession.setActionHandler('previoustrack', playPrevSurah);
+        } catch (e) {}
+      }
+    }
+
+    audioEl.addEventListener('timeupdate', () => {
+      state.player.currentTime = audioEl.currentTime || 0;
+      state.player.duration = audioEl.duration || 0;
+      if (Math.floor(state.player.currentTime) % 5 === 0) {
+        safeStorage.set('lastPlayer', { qariId: state.player.qariId, surah: state.player.surah, time: state.player.currentTime });
+      }
+      updateProgressDOM();
+    });
+    audioEl.addEventListener('loadedmetadata', () => {
+      state.player.duration = audioEl.duration || 0;
+      state.player.isLoading = false;
+      updateProgressDOM();
+    });
+    audioEl.addEventListener('ended', () => {
+      if (state.player.repeatMode === 'one') {
+        audioEl.currentTime = 0;
+        audioEl.play().catch(() => {});
+      } else if (state.player.repeatMode === 'all' || state.player.shuffle) {
+        playNextSurah();
+      } else {
+        state.player.isPlaying = false;
+        renderPlayerBars();
+      }
+    });
+
+    function updateProgressDOM() {
+      const pct = state.player.duration > 0 ? (state.player.currentTime / state.player.duration) * 100 : 0;
+      const miniFill = document.getElementById('mini-progress-fill');
+      if (miniFill) miniFill.style.width = `${pct}%`;
+      const fullRange = document.getElementById('full-progress-range');
+      if (fullRange) fullRange.value = pct;
+      const curEl = document.getElementById('full-time-cur');
+      if (curEl) curEl.textContent = formatTime(state.player.currentTime);
+      const durEl = document.getElementById('full-time-dur');
+      if (durEl) durEl.textContent = formatTime(state.player.duration);
+    }
+
+    // =========================================================================
+    // 8. VALIDATED QURAN READER FETCHER (EQURAN.ID KEMENAG RI + ALQURAN CLOUD)
+    // =========================================================================
+    const readerCache = {};
+    async function loadSurahReader(surahNum) {
+      state.selectedSurahNum = Number(surahNum);
+      state.tab = 'reader';
+      state.readerError = null;
+      if (readerCache[surahNum]) {
+        state.readerData = readerCache[surahNum];
+        state.readerLoading = false;
+        render();
+        return;
+      }
+      state.readerData = null;
+      state.readerLoading = true;
+      render();
+      try {
+        const res = await fetch(`https://equran.id/api/v2/surat/${surahNum}`);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const json = await res.json();
+        if (json && json.data && Array.isArray(json.data.ayat)) {
+          readerCache[surahNum] = json.data;
+          state.readerData = json.data;
+        } else {
+          throw new Error('Format tidak valid');
+        }
+      } catch (err) {
+        // Fallback to AlQuran Cloud validated API
+        try {
+          const res2 = await fetch(`https://api.alquran.cloud/v1/surah/${surahNum}/editions/quran-uthmani,id.indonesian`);
+          const json2 = await res2.json();
+          if (json2 && json2.data && json2.data.length === 2) {
+            const ar = json2.data[0].ayahs;
+            const id = json2.data[1].ayahs;
+            const meta = getSurah(surahNum);
+            const mapped = {
+              nomor: meta.number,
+              nama: meta.arabic,
+              namaLatin: meta.latin,
+              arti: meta.meaning,
+              tempatTurun: meta.type,
+              jumlahAyat: meta.ayahs,
+              ayat: ar.map((a, idx) => ({
+                nomorAyat: a.numberInSurah,
+                teksArab: a.text,
+                teksLatin: '',
+                teksIndonesia: id[idx]?.text || '',
+                audio: { '05': `https://cdn.islamic.network/quran/audio/128/ar.alafasy/${a.number}.mp3` }
+              }))
+            };
+            readerCache[surahNum] = mapped;
+            state.readerData = mapped;
+          } else {
+            throw new Error('Fallback gagal');
+          }
+        } catch (err2) {
+          state.readerError = 'Gagal memuat teks Al-Qur\'an tervalidasi. Pastikan koneksi internet aktif lalu coba lagi.';
+        }
+      } finally {
+        state.readerLoading = false;
+        render();
+      }
+    }
+
+    // =========================================================================
+    // 9. PRAYER TIMES & AUTOMATIC ADHAN SCHEDULER (ALADHAN API - SECTIONS 7 & 8)
+    // =========================================================================
+    const FALLBACK_TIMINGS = {
+      Imsak: '04:08', Fajr: '04:18', Sunrise: '05:37',
+      Dhuhr: '11:51', Asr: '15:16', Maghrib: '18:01', Isha: '19:16'
+    };
+
+    async function fetchPrayerTimes() {
+      state.prayer.loading = true;
+      renderPrayerMini();
+      const { lat, lng } = state.prayer.location;
+      const now = new Date();
+      const dStr = `${String(now.getDate()).padStart(2,'0')}-${String(now.getMonth()+1).padStart(2,'0')}-${now.getFullYear()}`;
+      try {
+        const res = await fetch(`https://api.aladhan.com/v1/timings/${dStr}?latitude=${lat}&longitude=${lng}&method=${state.prayer.method}&school=${state.prayer.school}`);
+        const json = await res.json();
+        if (json && json.data && json.data.timings) {
+          state.prayer.timings = json.data.timings;
+          state.prayer.hijri = json.data.date?.hijri || null;
+        } else {
+          state.prayer.timings = FALLBACK_TIMINGS;
+        }
+      } catch (e) {
+        state.prayer.timings = FALLBACK_TIMINGS;
+      } finally {
+        state.prayer.loading = false;
+        computeNextPrayer();
+        render();
+      }
+    }
+
+    async function fetchMonthlyPrayer() {
+      const { lat, lng } = state.prayer.location;
+      const now = new Date();
+      try {
+        const res = await fetch(`https://api.aladhan.com/v1/calendar/${now.getFullYear()}/${now.getMonth()+1}?latitude=${lat}&longitude=${lng}&method=${state.prayer.method}&school=${state.prayer.school}`);
+        const json = await res.json();
+        if (json && Array.isArray(json.data)) {
+          state.prayer.monthly = json.data;
+          render();
+        }
+      } catch (e) {
+        showToast('Gagal memuat jadwal bulanan.', 'error');
+      }
+    }
+
+    function detectGPSLocation() {
+      if (!navigator.geolocation) {
+        showToast('Perangkat/browser tidak mendukung GPS. Pilih kota secara manual.', 'warning');
+        return;
+      }
+      showToast('Mendeteksi lokasi GPS Anda...', 'info');
+      navigator.geolocation.getCurrentPosition(
+        async (pos) => {
+          const lat = Number(pos.coords.latitude.toFixed(4));
+          const lng = Number(pos.coords.longitude.toFixed(4));
+          let cityName = `GPS (${lat}, ${lng})`;
+          try {
+            const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}`);
+            const j = await r.json();
+            const addr = j.address || {};
+            const c = addr.city || addr.town || addr.county || addr.village || '';
+            const st = addr.state || addr.country || '';
+            if (c) cityName = st ? `${c}, ${st}` : c;
+          } catch (e) {}
+          state.prayer.location = { name: cityName, lat, lng, tz: Intl.DateTimeFormat().resolvedOptions().timeZone };
+          safeStorage.set('prayerLoc', state.prayer.location);
+          showToast(`Lokasi diperbarui: ${cityName}`, 'success');
+          fetchPrayerTimes();
+        },
+        () => {
+          showToast('Izin lokasi ditolak. Anda dapat memilih kota secara manual.', 'warning');
+        },
+        { timeout: 8000 }
+      );
+    }
+
+    function parseHHMM(str) {
+      if (!str) return null;
+      const clean = String(str).split(' ')[0];
+      const [h, m] = clean.split(':').map(Number);
+      if (Number.isNaN(h) || Number.isNaN(m)) return null;
+      const d = new Date();
+      d.setHours(h, m, 0, 0);
+      return d;
+    }
+
+    function computeNextPrayer() {
+      const t = state.prayer.timings || FALLBACK_TIMINGS;
+      const prayers = [
+        { key: 'Fajr', label: 'Subuh', time: t.Fajr },
+        { key: 'Dhuhr', label: 'Zuhur', time: t.Dhuhr },
+        { key: 'Asr', label: 'Asar', time: t.Asr },
+        { key: 'Maghrib', label: 'Magrib', time: t.Maghrib },
+        { key: 'Isha', label: 'Isya', time: t.Isha }
+      ];
+      const now = new Date();
+      let next = null;
+      for (const p of prayers) {
+        const dt = parseHHMM(p.time);
+        if (dt && dt > now) { next = { ...p, date: dt }; break; }
+      }
+      if (!next) {
+        const dt = parseHHMM(t.Fajr);
+        if (dt) { dt.setDate(dt.getDate() + 1); next = { key: 'Fajr', label: 'Subuh', time: t.Fajr, date: dt }; }
+      }
+      state.prayer.nextPrayer = next;
+      if (next && next.date) {
+        const diff = Math.max(0, Math.floor((next.date - now) / 1000));
+        const hh = Math.floor(diff / 3600);
+        const mm = Math.floor((diff % 3600) / 60);
+        const ss = diff % 60;
+        state.prayer.countdown = `${String(hh).padStart(2,'0')}:${String(mm).padStart(2,'0')}:${String(ss).padStart(2,'0')}`;
+
+        // Automatic Adhan & Pre-Reminder check when tab is active
+        const triggerKey = `${now.toDateString()}-${next.key}`;
+        if (diff <= 1 && state.adhan.enabled[next.key] && state.prayer.lastTriggeredKey !== triggerKey) {
+          state.prayer.lastTriggeredKey = triggerKey;
+          if (!state.adhan.silentMode) ambientEngine.playAdhanChime(state.adhan.volume, state.adhan.voice);
+          showToast(`Waktu ${next.label} telah tiba (${next.time})`, 'success');
+          if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+            try { new Notification(`Waktu ${next.label} Tiba`, { body: `Saatnya menunaikan salat ${next.label} (${state.prayer.location.name})` }); } catch (e) {}
+          }
+        }
+      }
+      const cdEl = document.getElementById('live-prayer-countdown');
+      if (cdEl) cdEl.textContent = state.prayer.countdown;
+      const cdHome = document.getElementById('home-prayer-countdown');
+      if (cdHome) cdHome.textContent = state.prayer.countdown;
+    }
+
+    setInterval(computeNextPrayer, 1000);
+
+    // =========================================================================
+    // 10. RENDER HELPERS & ICON REFRESH
+    // =========================================================================
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    function renderPlayerBars() {
+      const host = document.getElementById('player-overlay-host');
+      if (host) {
+        host.innerHTML = renderMiniPlayerHTML() + (state.fullPlayerOpen ? renderFullPlayerHTML() : '');
+        refreshIcons();
+      }
+    }
+
+    function renderPrayerMini() {
+      const el = document.getElementById('home-prayer-countdown');
+      if (el) el.textContent = state.prayer.countdown;
+    }
+
+    function renderLogoSVG(size = 44) {
+      return `
+        <svg width="${size}" height="${size}" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0">
+          <defs>
+            <linearGradient id="qg1" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#10B981"/>
+              <stop offset="100%" stop-color="#D4AF37"/>
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="60" height="60" rx="18" fill="#0A1210" stroke="url(#qg1)" stroke-width="2.5"/>
+          <path d="M32 13L38.5 19.5H47.5V28.5L54 35L47.5 41.5V50.5H38.5L32 57L25.5 50.5H16.5V41.5L10 35L16.5 28.5V19.5H25.5L32 13Z" stroke="url(#qg1)" stroke-width="2" fill="rgba(16,185,129,0.12)"/>
+          <path d="M36 25C31.5 25 28 28.5 28 33C28 37.5 31.5 41 36 41C38.2 41 40.2 40.1 41.6 38.6C38.8 39.2 35.8 37.6 34.8 34.8C33.8 32 35.2 28.8 38 27.6C39.2 27.1 40.5 27.1 41.6 27.4C40.2 25.9 38.2 25 36 25Z" fill="#F5D061"/>
+          <circle cx="42" cy="33" r="2.2" fill="#10B981"/>
+        </svg>`;
+    }
+
+    function renderQariAvatar(qari, sizeClass = 'w-20 h-20 text-lg') {
+      return `
+        <div class="emerald-gold-ring rounded-full inline-flex items-center justify-center shrink-0 shadow-lg shadow-emerald-950/50">
+          <div class="${sizeClass} rounded-full bg-gradient-to-br ${qari.gradient || 'from-emerald-700 to-zinc-900'} flex items-center justify-center font-bold text-white relative overflow-hidden">
+            <span class="relative z-10 tracking-wider">${escapeHtml(qari.initials || qari.name.slice(0,2).toUpperCase())}</span>
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_25%,rgba(245,208,97,0.28),transparent_65%)]"></div>
+          </div>
+        </div>`;
+    }
+
+    // =========================================================================
+    // 11. AUTHENTICATION, VERIFICATION & ACCOUNT STATUS SCREENS (SECTION 18)
+    // =========================================================================
+    function renderAuthGate() {
+      const user = getCurrentUser();
+
+      // Case A: Logged in, but NOT APPROVED (PENDING or REJECTED or DEACTIVATED)
+      if (user && user.approval_status !== 'APPROVED') {
+        const isRejected = user.approval_status === 'REJECTED';
+        const isDeactivated = user.approval_status === 'DEACTIVATED';
+        return `
+          <div class="min-h-screen flex items-center justify-center p-5 bg-[radial-gradient(ellipse_at_top,rgba(16,185,129,0.16),#000000_65%)]">
+            <div class="w-full max-w-md bg-theme-card border border-theme rounded-3xl p-6 sm:p-8 shadow-2xl fade-in text-center">
+              <div class="flex justify-center mb-4">${renderLogoSVG(64)}</div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold mb-4 ${isRejected || isDeactivated ? 'bg-red-500/15 text-red-400 border border-red-500/30' : 'bg-amber-500/15 text-amber-300 border border-amber-500/30'}">
+                <i data-lucide="${isRejected || isDeactivated ? 'shield-alert' : 'clock'}" class="w-3.5 h-3.5"></i>
+                ${isRejected ? 'PENDAFTARAN DITOLAK' : isDeactivated ? 'AKUN DINONAKTIFKAN' : 'MENUNGGU PERSETUJUAN ADMIN'}
+              </span>
+
+              <h1 class="text-xl font-bold mb-2">
+                ${isRejected ? 'Pendaftaran Belum Disetujui' : isDeactivated ? 'Akun Anda Sedang Nonaktif' : 'Akun Sedang Diperiksa Admin'}
+              </h1>
+              <p class="text-xs sm:text-sm text-theme-secondary leading-relaxed mb-6">
+                ${isRejected
+                  ? 'Mohon maaf, pendaftaran akun Anda belum dapat disetujui oleh admin. Silakan hubungi admin melalui email support@quranaudio.pro untuk informasi lebih lanjut.'
+                  : isDeactivated
+                  ? 'Akun Anda dinonaktifkan sementara oleh administrator. Hubungi admin untuk mengaktifkan kembali.'
+                  : 'Email Anda telah terverifikasi. Demi keamanan, akses murottal, daftar qari, dan jadwal salat baru akan terbuka setelah admin menyetujui akun Anda.'}
+              </p>
+
+              <div class="bg-black/40 border border-white/10 rounded-2xl p-4 text-left space-y-2 mb-6 text-xs">
+                <div class="flex justify-between"><span class="text-theme-secondary">Nama Lengkap</span><span class="font-semibold">${escapeHtml(user.full_name)}</span></div>
+                <div class="flex justify-between"><span class="text-theme-secondary">Email</span><span class="font-semibold">${escapeHtml(user.email)}</span></div>
+                <div class="flex justify-between"><span class="text-theme-secondary">Verifikasi Email</span><span class="text-emerald-400 font-semibold">${user.email_verified ? 'Terverifikasi' : 'Belum'}</span></div>
+                <div class="flex justify-between"><span class="text-theme-secondary">Status Akun</span><span class="font-bold ${isRejected || isDeactivated ? 'text-red-400' : 'text-amber-300'}">${escapeHtml(user.approval_status)}</span></div>
+              </div>
+
+              <div class="flex flex-col gap-2.5">
+                <button data-action="check-approval-status" class="w-full py-3 rounded-2xl bg-gradient-to-r from-emerald-600 to-emerald-500 text-white font-semibold text-sm flex items-center justify-center gap-2 hover:brightness-110 transition">
+                  <i data-lucide="refresh-cw" class="w-4 h-4"></i> Periksa Status Persetujuan
+                </button>
+                <button data-action="logout" class="w-full py-3 rounded-2xl bg-white/5 border border-white/10 text-theme-secondary font-medium text-sm flex items-center justify-center gap-2 hover:bg-white/10 transition">
+                  <i data-lucide="log-out" class="w-4 h-4"></i> Keluar
+                </button>
+              </div>
+
+
+            </div>
+          </div>`;
+      }
+
+      // Case B: Email Verification Step
+      if (state.authView === 'verify' && state.pendingVerifyEmail) {
+        return `
+          <div class="min-h-screen flex items-center justify-center p-5 bg-[radial-gradient(ellipse_at_top,rgba(16,185,129,0.16),#000000_65%)]">
+            <div class="w-full max-w-md bg-theme-card border border-theme rounded-3xl p-6 sm:p-8 shadow-2xl fade-in text-center">
+              <div class="w-16 h-16 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center mx-auto mb-4">
+                <i data-lucide="mail-check" class="w-8 h-8"></i>
+              </div>
+              <h1 class="text-xl font-bold mb-2">Verifikasi Email Anda</h1>
+              <p class="text-xs sm:text-sm text-theme-secondary mb-6 leading-relaxed">
+                Kami telah mengirimkan tautan verifikasi ke <strong class="text-white">${escapeHtml(state.pendingVerifyEmail)}</strong>. Konfirmasi email Anda agar akun masuk ke antrean persetujuan admin.
+              </p>
+              <button data-action="confirm-email-verify" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-emerald-500 text-white font-semibold text-sm mb-3 shadow-lg shadow-emerald-950/60">
+                Konfirmasi Email Sekarang
+              </button>
+              <button data-action="set-auth-view" data-view="login" class="w-full py-2.5 text-xs text-theme-secondary hover:text-white">
+                Kembali ke Halaman Login
+              </button>
+            </div>
+          </div>`;
+      }
+
+      // Case C: Login / Register / Forgot Password
+      return `
+        <div class="min-h-screen flex items-center justify-center p-4 sm:p-6 bg-[radial-gradient(ellipse_at_top,rgba(16,185,129,0.18),#000000_65%)]">
+          <div class="w-full max-w-md bg-theme-card border border-theme rounded-3xl p-6 sm:p-8 shadow-2xl fade-in">
+            <div class="flex flex-col items-center text-center mb-6">
+              ${renderLogoSVG(60)}
+              <h1 class="mt-3 text-xl font-extrabold tracking-tight gold-gradient-text">QURAN AUDIO – MUSLIM PRO</h1>
+              <p class="text-xs text-theme-secondary mt-1">Dengarkan Al-Qur'an, Ingat Waktu Salat, Dekatkan Hati kepada Allah.</p>
+            </div>
+
+            ${state.authView === 'login' ? `
+              <form id="login-form" class="space-y-4">
+                <div>
+                  <label class="block text-xs font-medium text-theme-secondary mb-1.5">Alamat Email</label>
+                  <div class="relative">
+                    <i data-lucide="mail" class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input id="login-email" type="email" required placeholder="nama@email.com" class="w-full pl-10 pr-4 py-3 rounded-2xl bg-black/50 border border-white/10 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-emerald-500" />
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-theme-secondary mb-1.5">Kata Sandi</label>
+                  <div class="relative">
+                    <i data-lucide="lock" class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input id="login-pass" type="password" required placeholder="Masukkan kata sandi" class="w-full pl-10 pr-11 py-3 rounded-2xl bg-black/50 border border-white/10 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-emerald-500" />
+                    <button type="button" data-action="toggle-pass" data-target="login-pass" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white">
+                      <i data-lucide="eye" class="w-4 h-4"></i>
+                    </button>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between text-xs">
+                  <span class="text-zinc-500">Akses khusus akun terverifikasi</span>
+                  <button type="button" data-action="set-auth-view" data-view="forgot" class="text-emerald-400 hover:underline font-medium">Lupa password?</button>
+                </div>
+                <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-emerald-500 text-white font-bold text-sm shadow-lg shadow-emerald-950/60 hover:brightness-110 transition">
+                  Masuk ke Aplikasi
+                </button>
+              </form>
+              <p class="text-center text-xs text-theme-secondary mt-5">
+                Belum punya akun? <button data-action="set-auth-view" data-view="register" class="text-amber-300 font-semibold hover:underline">Daftar Akun</button>
+              </p>
+            ` : state.authView === 'register' ? `
+              <form id="register-form" class="space-y-3.5">
+                <div>
+                  <label class="block text-xs font-medium text-theme-secondary mb-1">Nama Lengkap</label>
+                  <input id="reg-name" type="text" required placeholder="Nama lengkap Anda" class="w-full px-4 py-3 rounded-2xl bg-black/50 border border-white/10 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-emerald-500" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-theme-secondary mb-1">Email Aktif</label>
+                  <input id="reg-email" type="email" required placeholder="nama@email.com" class="w-full px-4 py-3 rounded-2xl bg-black/50 border border-white/10 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-emerald-500" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-theme-secondary mb-1">Password (min. 6 karakter)</label>
+                  <div class="relative">
+                    <input id="reg-pass" type="password" required minlength="6" placeholder="Buat password" class="w-full px-4 pr-11 py-3 rounded-2xl bg-black/50 border border-white/10 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-emerald-500" />
+                    <button type="button" data-action="toggle-pass" data-target="reg-pass" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-zinc-400"><i data-lucide="eye" class="w-4 h-4"></i></button>
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-theme-secondary mb-1">Konfirmasi Password</label>
+                  <input id="reg-pass2" type="password" required minlength="6" placeholder="Ulangi password" class="w-full px-4 py-3 rounded-2xl bg-black/50 border border-white/10 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-emerald-500" />
+                </div>
+                <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-amber-600 text-white font-bold text-sm shadow-lg">
+                  Daftar & Kirim Verifikasi Email
+                </button>
+              </form>
+              <p class="text-center text-xs text-theme-secondary mt-4">
+                Sudah punya akun? <button data-action="set-auth-view" data-view="login" class="text-emerald-400 font-semibold hover:underline">Masuk di sini</button>
+              </p>
+            ` : `
+              <form id="forgot-form" class="space-y-4">
+                <p class="text-xs text-theme-secondary text-center">Masukkan email terdaftar untuk menerima tautan reset kata sandi.</p>
+                <input id="forgot-email" type="email" required placeholder="nama@email.com" class="w-full px-4 py-3 rounded-2xl bg-black/50 border border-white/10 text-sm text-white focus:outline-none focus:border-emerald-500" />
+                <button type="submit" class="w-full py-3 rounded-2xl bg-emerald-600 text-white font-semibold text-sm">Kirim Tautan Reset</button>
+                <button type="button" data-action="set-auth-view" data-view="login" class="w-full py-2 text-xs text-theme-secondary">Kembali ke Login</button>
+              </form>
+            `}
+
+
+          </div>
+        </div>`;
+    }
+
+    // =========================================================================
+    // 12. MAIN VIEWS (BERANDA, QARI, SURAH, READER, AMBIENT, PRAYER, PLAYLIST, SEARCH, SETTINGS, ADMIN)
+    // =========================================================================
+    function renderHomeView() {
+      const user = getCurrentUser();
+      const nextP = state.prayer.nextPrayer;
+      const t = state.prayer.timings || FALLBACK_TIMINGS;
+      const lastSurah = getSurah(state.player.surah);
+      const lastQari = getQari(state.player.qariId);
+
+      const favQaris = state.qaris.filter(q => state.favoriteQariIds.includes(q.id));
+      const popularQaris = state.qaris.filter(q => (q.tags || []).includes('populer'));
+      const newQaris = state.qaris.filter(q => (q.tags || []).includes('baru'));
+      const saudiQaris = state.qaris.filter(q => q.region === 'Arab Saudi');
+      const intlQaris = state.qaris.filter(q => q.region !== 'Arab Saudi');
+      const frequentSurahs = [...state.recentSurahs].sort((a, b) => (b.plays || 0) - (a.plays || 0)).slice(0, 4);
+
+      const qariRow = (title, list, badge = '') => `
+        <section class="mb-6">
+          <div class="flex items-center justify-between mb-3 px-1">
+            <h2 class="text-base font-bold tracking-tight flex items-center gap-2">
+              ${escapeHtml(title)} ${badge ? `<span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 font-semibold">${badge}</span>` : ''}
+            </h2>
+            <button data-action="nav" data-tab="qari" class="text-xs text-emerald-400 font-medium">Lihat Semua</button>
+          </div>
+          <div class="flex gap-4 overflow-x-auto no-scrollbar pb-2">
+            ${list.length ? list.map(q => `
+              <button data-action="open-qari" data-id="${q.id}" class="flex flex-col items-center w-[86px] shrink-0 group text-center">
+                ${renderQariAvatar(q, 'w-[72px] h-[72px] text-base')}
+                <span class="mt-2 text-xs font-semibold line-clamp-1 group-hover:text-emerald-400 transition">${escapeHtml(q.name)}</span>
+                <span class="text-[10px] text-theme-secondary line-clamp-1">${escapeHtml(q.country)}</span>
+              </button>`).join('') : `<p class="text-xs text-theme-secondary px-1">Belum ada qari di kategori ini.</p>`}
+          </div>
+        </section>`;
+
+      return `
+        <div class="fade-in">
+          <!-- Header -->
+          <div class="flex items-center justify-between mb-5">
+            <div class="flex items-center gap-3">
+              ${renderLogoSVG(40)}
+              <div>
+                <p class="text-[11px] text-emerald-400 font-semibold">Assalamu'alaikum, ${escapeHtml(user.full_name.split(' ')[0])}</p>
+                <h1 class="text-base sm:text-lg font-extrabold tracking-tight">QURAN AUDIO – MUSLIM PRO</h1>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              ${user.role === 'ADMIN' ? `
+                <button data-action="nav" data-tab="admin" class="px-3 py-1.5 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-300 text-xs font-semibold flex items-center gap-1.5">
+                  <i data-lucide="shield" class="w-3.5 h-3.5"></i> Admin
+                </button>` : ''}
+              ${!isStandalonePWA() ? `
+                <button data-action="install-pwa" class="px-3 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-bold flex items-center gap-1.5" title="Install PWA">
+                  <i data-lucide="download" class="w-3.5 h-3.5"></i> Install
+                </button>` : ''}
+              <button data-action="nav" data-tab="ambient" class="w-10 h-10 rounded-full bg-theme-card border border-theme flex items-center justify-center relative" title="Suara Latar">
+                <i data-lucide="cloud-rain" class="w-4 h-4 text-emerald-400"></i>
+                ${Object.keys(state.ambient.active).length ? `<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-amber-400"></span>` : ''}
+              </button>
+            </div>
+          </div>
+
+          <!-- Prayer Times & Countdown Hero Card -->
+          <div class="rounded-3xl p-4 sm:p-5 mb-6 bg-gradient-to-br from-emerald-950/90 via-[#0C1714] to-black border border-emerald-500/25 shadow-xl relative overflow-hidden">
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <div>
+                <button data-action="nav" data-tab="prayer" class="inline-flex items-center gap-1.5 text-xs text-emerald-300 font-medium hover:underline">
+                  <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> ${escapeHtml(state.prayer.location.name)}
+                </button>
+                <p class="text-[11px] text-zinc-400 mt-0.5">
+                  ${state.prayer.hijri ? `${state.prayer.hijri.day} ${state.prayer.hijri.month.en} ${state.prayer.hijri.year} H` : 'Kalender Hijriah • Kemenag RI'}
+                </p>
+              </div>
+              <button data-action="nav" data-tab="prayer" class="px-3 py-1 rounded-full bg-white/10 text-[11px] font-semibold text-amber-300 hover:bg-white/15">
+                Jadwal & Azan
+              </button>
+            </div>
+
+            <div class="flex items-end justify-between gap-4 mb-4">
+              <div>
+                <span class="text-[11px] uppercase tracking-wider text-zinc-400">Salat Berikutnya</span>
+                <div class="flex items-baseline gap-2">
+                  <span class="text-2xl font-extrabold text-white">${nextP ? nextP.label : 'Subuh'}</span>
+                  <span class="text-sm font-semibold text-emerald-400">${nextP ? nextP.time : t.Fajr}</span>
+                </div>
+              </div>
+              <div class="text-right">
+                <span class="text-[10px] text-zinc-400 block">Hitung Mundur</span>
+                <span id="home-prayer-countdown" class="text-xl font-mono font-bold text-amber-300">${state.prayer.countdown}</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-5 gap-1.5 text-center">
+              ${[['Subuh', t.Fajr], ['Zuhur', t.Dhuhr], ['Asar', t.Asr], ['Magrib', t.Maghrib], ['Isya', t.Isha]].map(([lbl, tm]) => `
+                <div class="rounded-xl py-1.5 px-1 ${nextP && nextP.label === lbl ? 'bg-emerald-500/25 border border-emerald-400/50' : 'bg-white/5'}">
+                  <div class="text-[10px] text-zinc-400">${lbl}</div>
+                  <div class="text-xs font-bold mt-0.5">${escapeHtml(String(tm || '--:--').split(' ')[0])}</div>
+                </div>`).join('')}
+            </div>
+          </div>
+
+          <!-- Quick Action Pills -->
+          <div class="grid grid-cols-3 gap-2.5 mb-6">
+            <button data-action="nav" data-tab="surah_list" class="interactive-card p-3.5 rounded-2xl bg-theme-card border border-theme flex flex-col items-center gap-1.5 hover:border-emerald-500/40 transition">
+              <i data-lucide="book-open" class="w-5 h-5 text-emerald-400"></i>
+              <span class="text-xs font-semibold">114 Surat</span>
+            </button>
+            <button data-action="nav" data-tab="ambient" class="interactive-card p-3.5 rounded-2xl bg-theme-card border border-theme flex flex-col items-center gap-1.5 hover:border-emerald-500/40 transition">
+              <i data-lucide="trees" class="w-5 h-5 text-amber-400"></i>
+              <span class="text-xs font-semibold">Suara Latar</span>
+            </button>
+            <button data-action="nav" data-tab="prayer" class="interactive-card p-3.5 rounded-2xl bg-theme-card border border-theme flex flex-col items-center gap-1.5 hover:border-emerald-500/40 transition">
+              <i data-lucide="bell-ring" class="w-5 h-5 text-emerald-400"></i>
+              <span class="text-xs font-semibold">Azan & Salat</span>
+            </button>
+          </div>
+
+          <!-- Continue Listening -->
+          <section class="mb-6">
+            <h2 class="text-base font-bold mb-3 px-1">Lanjutkan Mendengarkan</h2>
+            <div class="rounded-2xl p-4 bg-theme-card border border-emerald-500/25 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                ${renderQariAvatar(lastQari, 'w-12 h-12 text-xs')}
+                <div class="min-w-0">
+                  <p class="text-sm font-bold truncate">${lastSurah.number}. ${escapeHtml(lastSurah.latin)} <span class="font-arabic text-amber-300 mr-1">${lastSurah.arabic}</span></p>
+                  <p class="text-xs text-theme-secondary truncate">${escapeHtml(lastQari.name)} • ${formatTime(state.player.currentTime)}</p>
+                </div>
+              </div>
+              <button data-action="play-surah" data-surah="${lastSurah.number}" data-qari="${lastQari.id}" class="w-11 h-11 rounded-full bg-emerald-500 text-black flex items-center justify-center shrink-0 shadow-lg shadow-emerald-950/60 hover:scale-105 transition">
+                <i data-lucide="play" class="w-5 h-5 fill-current ml-0.5"></i>
+              </button>
+            </div>
+          </section>
+
+          <!-- Recommendations Banners -->
+          <section class="mb-6">
+            <h2 class="text-base font-bold mb-3 px-1">Rekomendasi Murottal</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${state.banners.map(b => `
+                <div data-action="play-surah" data-surah="${b.surah}" data-qari="${b.qariId}" class="interactive-card cursor-pointer rounded-2xl p-4 bg-gradient-to-r from-[#10241E] to-[#121816] border border-emerald-500/20 flex items-center justify-between gap-3 hover:border-amber-400/40 transition">
+                  <div>
+                    <span class="text-[10px] uppercase tracking-wider text-amber-300 font-semibold">Pilihan Editor</span>
+                    <h3 class="text-sm font-bold mt-0.5">${escapeHtml(b.title)}</h3>
+                    <p class="text-xs text-theme-secondary mt-0.5">${escapeHtml(b.subtitle)}</p>
+                  </div>
+                  <div class="w-10 h-10 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+                    <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+                  </div>
+                </div>`).join('')}
+            </div>
+          </section>
+
+          <!-- Qari Rows -->
+          ${qariRow('Qari Populer', popularQaris, 'Top')}
+          ${qariRow('Qari Favorit Anda', favQaris)}
+          ${qariRow('Qari Baru', newQaris, 'Baru')}
+          ${qariRow('Qari dari Arab Saudi', saudiQaris)}
+          ${qariRow('Qari dari Berbagai Negara', intlQaris)}
+
+          <!-- Recently Played & Frequently Listened -->
+          <section class="mb-6">
+            <div class="flex items-center justify-between mb-3 px-1">
+              <h2 class="text-base font-bold">Surat Terakhir & Sering Didengarkan</h2>
+              <button data-action="nav" data-tab="surah_list" class="text-xs text-emerald-400 font-medium">114 Surat</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${frequentSurahs.map(item => {
+                const s = getSurah(item.surah);
+                const q = getQari(item.qariId);
+                return `
+                  <div class="rounded-2xl p-3 bg-theme-card border border-theme flex items-center justify-between gap-3">
+                    <button data-action="open-reader" data-surah="${s.number}" class="flex items-center gap-3 min-w-0 text-left flex-1">
+                      <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 font-bold text-xs flex items-center justify-center shrink-0">${s.number}</div>
+                      <div class="min-w-0">
+                        <p class="text-sm font-semibold truncate">${escapeHtml(s.latin)} <span class="text-xs text-theme-secondary">(${s.ayahs} ayat)</span></p>
+                        <p class="text-[11px] text-theme-secondary truncate">${escapeHtml(q.name)} • ${item.plays || 1}x diputar</p>
+                      </div>
+                    </button>
+                    <button data-action="play-surah" data-surah="${s.number}" data-qari="${q.id}" class="w-9 h-9 rounded-full bg-white/10 hover:bg-emerald-500 hover:text-black flex items-center justify-center transition shrink-0">
+                      <i data-lucide="play" class="w-4 h-4 fill-current ml-0.5"></i>
+                    </button>
+                  </div>`;
+              }).join('')}
+            </div>
+          </section>
+        </div>`;
+    }
+
+    function renderQariView() {
+      // If a specific Qari detail is open
+      if (state.selectedQariId) {
+        const q = getQari(state.selectedQariId);
+        const isFav = state.favoriteQariIds.includes(q.id);
+        return `
+          <div class="fade-in">
+            <button data-action="close-qari" class="inline-flex items-center gap-1.5 text-xs text-emerald-400 font-semibold mb-4">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i> Kembali ke Koleksi Qari
+            </button>
+            <div class="rounded-3xl p-5 bg-gradient-to-b from-emerald-950/60 to-theme-card border border-emerald-500/25 text-center mb-6">
+              <div class="flex justify-center">${renderQariAvatar(q, 'w-24 h-24 text-2xl')}</div>
+              <h1 class="text-xl font-extrabold mt-3">${escapeHtml(q.name)}</h1>
+              <p class="text-xs text-amber-300 font-medium mt-0.5">${escapeHtml(q.country)} • ${escapeHtml(q.listeners || 'Populer')} pendengar</p>
+              <p class="text-xs text-theme-secondary max-w-md mx-auto mt-2 leading-relaxed">${escapeHtml(q.bio)}</p>
+              <div class="flex items-center justify-center gap-3 mt-4">
+                <button data-action="play-surah" data-surah="1" data-qari="${q.id}" class="px-5 py-2.5 rounded-full bg-emerald-500 text-black font-bold text-xs flex items-center gap-2 shadow-lg">
+                  <i data-lucide="play" class="w-4 h-4 fill-current"></i> Putar Murottal
+                </button>
+                <button data-action="toggle-fav-qari" data-id="${q.id}" class="px-4 py-2.5 rounded-full border ${isFav ? 'bg-amber-500/20 border-amber-400 text-amber-300' : 'bg-white/5 border-white/15 text-white'} text-xs font-semibold flex items-center gap-1.5">
+                  <i data-lucide="heart" class="w-4 h-4 ${isFav ? 'fill-current' : ''}"></i> ${isFav ? 'Favorit' : 'Favoritkan'}
+                </button>
+              </div>
+            </div>
+
+            <h2 class="text-sm font-bold mb-3 px-1">Daftar 114 Surat — ${escapeHtml(q.name)}</h2>
+            <div class="space-y-2">
+              ${SURAH_LIST.map(s => `
+                <div class="rounded-2xl p-3 bg-theme-card border border-theme flex items-center justify-between gap-3">
+                  <button data-action="open-reader" data-surah="${s.number}" class="flex items-center gap-3 min-w-0 flex-1 text-left">
+                    <span class="w-9 h-9 rounded-xl bg-white/5 text-emerald-400 font-bold text-xs flex items-center justify-center shrink-0">${s.number}</span>
+                    <div class="min-w-0">
+                      <p class="text-sm font-semibold truncate">${escapeHtml(s.latin)}</p>
+                      <p class="text-[11px] text-theme-secondary truncate">${escapeHtml(s.meaning)} • ${s.ayahs} ayat • ${s.type}</p>
+                    </div>
+                  </button>
+                  <span class="font-arabic text-base text-amber-300 hidden sm:inline">${s.arabic}</span>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button data-action="open-add-playlist" data-surah="${s.number}" data-qari="${q.id}" class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center" title="Tambah ke Playlist">
+                      <i data-lucide="list-plus" class="w-4 h-4 text-zinc-300"></i>
+                    </button>
+                    <button data-action="play-surah" data-surah="${s.number}" data-qari="${q.id}" class="w-9 h-9 rounded-full bg-emerald-500/15 text-emerald-400 hover:bg-emerald-500 hover:text-black flex items-center justify-center transition">
+                      <i data-lucide="play" class="w-4 h-4 fill-current ml-0.5"></i>
+                    </button>
+                  </div>
+                </div>`).join('')}
+            </div>
+          </div>`;
+      }
+
+      const term = state.qariSearch.toLowerCase().trim();
+      const filtered = state.qaris.filter(q => {
+        const matchText = !term || q.name.toLowerCase().includes(term) || q.country.toLowerCase().includes(term);
+        if (!matchText) return false;
+        if (state.qariFilter === 'fav') return state.favoriteQariIds.includes(q.id);
+        if (state.qariFilter === 'saudi') return q.region === 'Arab Saudi';
+        if (state.qariFilter === 'intl') return q.region !== 'Arab Saudi';
+        return true;
+      });
+
+      return `
+        <div class="fade-in">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h1 class="text-xl font-extrabold">Koleksi Qari</h1>
+              <p class="text-xs text-theme-secondary">Sumber murottal sah & terverifikasi (${state.qaris.length} Qari)</p>
+            </div>
+            <button data-action="load-mp3quran-qaris" class="px-3 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-semibold flex items-center gap-1.5">
+              <i data-lucide="globe" class="w-3.5 h-3.5"></i> + Muat Qari Global
+            </button>
+          </div>
+
+          <div class="relative mb-3">
+            <i data-lucide="search" class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input id="qari-search-input" type="text" value="${escapeHtml(state.qariSearch)}" placeholder="Cari nama qari atau negara..." class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-theme-card border border-theme text-sm focus:outline-none focus:border-emerald-500" />
+          </div>
+
+          <div class="flex gap-2 overflow-x-auto no-scrollbar mb-5">
+            ${[['all','Semua'],['fav','Favorit'],['saudi','Arab Saudi'],['intl','Internasional']].map(([k,lbl]) => `
+              <button data-action="filter-qari" data-val="${k}" class="px-3.5 py-1.5 rounded-full text-xs font-semibold shrink-0 transition ${state.qariFilter === k ? 'bg-emerald-500 text-black' : 'bg-theme-card border border-theme text-theme-secondary'}">${lbl}</button>
+            `).join('')}
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${filtered.map(q => {
+              const isFav = state.favoriteQariIds.includes(q.id);
+              return `
+                <div class="rounded-2xl p-3.5 bg-theme-card border border-theme flex items-center gap-3.5 hover:border-emerald-500/40 transition">
+                  <button data-action="open-qari" data-id="${q.id}" class="shrink-0">${renderQariAvatar(q, 'w-14 h-14 text-sm')}</button>
+                  <button data-action="open-qari" data-id="${q.id}" class="flex-1 min-w-0 text-left">
+                    <h3 class="text-sm font-bold truncate">${escapeHtml(q.name)}</h3>
+                    <p class="text-[11px] text-amber-300">${escapeHtml(q.country)} • ${escapeHtml(q.listeners || 'MP3Quran')}</p>
+                    <p class="text-[11px] text-theme-secondary line-clamp-1 mt-0.5">${escapeHtml(q.bio)}</p>
+                  </button>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button data-action="toggle-fav-qari" data-id="${q.id}" class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center ${isFav ? 'text-amber-400' : 'text-zinc-400'}">
+                      <i data-lucide="heart" class="w-4 h-4 ${isFav ? 'fill-current' : ''}"></i>
+                    </button>
+                    <button data-action="play-surah" data-surah="1" data-qari="${q.id}" class="w-9 h-9 rounded-full bg-emerald-500 text-black flex items-center justify-center">
+                      <i data-lucide="play" class="w-4 h-4 fill-current ml-0.5"></i>
+                    </button>
+                  </div>
+                </div>`;
+            }).join('')}
+          </div>
+        </div>`;
+    }
+
+    function renderSurahListView() {
+      const term = state.surahSearch.toLowerCase().trim();
+      const filtered = SURAH_LIST.filter(s => {
+        const mText = !term || s.latin.toLowerCase().includes(term) || s.meaning.toLowerCase().includes(term) || String(s.number) === term || s.arabic.includes(term);
+        if (!mText) return false;
+        if (state.surahFilter !== 'all' && s.type !== state.surahFilter) return false;
+        return true;
+      });
+      return `
+        <div class="fade-in">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h1 class="text-xl font-extrabold">Daftar 114 Surat Al-Qur'an</h1>
+              <p class="text-xs text-theme-secondary">Teks Al-Qur'an tervalidasi (Kemenag RI) & Audio Murottal</p>
+            </div>
+            <button data-action="nav" data-tab="home" class="text-xs text-emerald-400 font-semibold">Beranda</button>
+          </div>
+
+          <div class="relative mb-3">
+            <i data-lucide="search" class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input id="surah-search-input" type="text" value="${escapeHtml(state.surahSearch)}" placeholder="Cari nama surat, nomor (1-114), atau arti..." class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-theme-card border border-theme text-sm focus:outline-none focus:border-emerald-500" />
+          </div>
+
+          <div class="flex gap-2 mb-4">
+            ${[['all','Semua (114)'],['Makkiyah','Makkiyah'],['Madaniyah','Madaniyah']].map(([k,l]) => `
+              <button data-action="filter-surah" data-val="${k}" class="px-3.5 py-1.5 rounded-full text-xs font-semibold ${state.surahFilter === k ? 'bg-emerald-500 text-black' : 'bg-theme-card border border-theme text-theme-secondary'}">${l}</button>
+            `).join('')}
+          </div>
+
+          <div class="space-y-2">
+            ${filtered.map(s => `
+              <div class="rounded-2xl p-3.5 bg-theme-card border border-theme flex items-center justify-between gap-3 hover:border-emerald-500/40 transition">
+                <button data-action="open-reader" data-surah="${s.number}" class="flex items-center gap-3 flex-1 min-w-0 text-left">
+                  <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/25 text-emerald-400 font-bold text-xs flex items-center justify-center shrink-0">${s.number}</div>
+                  <div class="min-w-0">
+                    <p class="text-sm font-bold truncate">${escapeHtml(s.latin)}</p>
+                    <p class="text-[11px] text-theme-secondary truncate">${escapeHtml(s.meaning)} • ${s.ayahs} ayat • ${s.type}</p>
+                  </div>
+                </button>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="font-arabic text-lg text-amber-300">${s.arabic}</span>
+                  <button data-action="play-surah" data-surah="${s.number}" data-qari="${state.player.qariId}" class="w-9 h-9 rounded-full bg-emerald-500/15 text-emerald-400 hover:bg-emerald-500 hover:text-black flex items-center justify-center transition">
+                    <i data-lucide="play" class="w-4 h-4 fill-current ml-0.5"></i>
+                  </button>
+                </div>
+              </div>`).join('')}
+          </div>
+        </div>`;
+    }
+
+    function renderReaderView() {
+      const meta = getSurah(state.selectedSurahNum);
+      const qari = getQari(state.player.qariId);
+      const readerBg = state.readerNightMode ? 'bg-[#070B0A] text-white' : 'bg-[#FAF8F2] text-slate-900';
+
+      return `
+        <div class="fade-in">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <button data-action="nav" data-tab="surah_list" class="inline-flex items-center gap-1.5 text-xs text-emerald-400 font-semibold">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i> Daftar Surat
+            </button>
+            <div class="flex items-center gap-2">
+              <button data-action="toggle-reader-mode" class="px-3 py-1.5 rounded-full bg-theme-card border border-theme text-xs flex items-center gap-1.5">
+                <i data-lucide="${state.readerNightMode ? 'sun' : 'moon'}" class="w-3.5 h-3.5 text-amber-400"></i> ${state.readerNightMode ? 'Siang' : 'Malam'}
+              </button>
+              <button data-action="font-dec" class="w-8 h-8 rounded-full bg-theme-card border border-theme text-xs font-bold">A-</button>
+              <button data-action="font-inc" class="w-8 h-8 rounded-full bg-theme-card border border-theme text-xs font-bold">A+</button>
+            </div>
+          </div>
+
+          <!-- Surah Banner -->
+          <div class="rounded-3xl p-5 mb-5 bg-gradient-to-br from-emerald-950 via-[#0E1C17] to-black border border-emerald-500/30 text-center">
+            <span class="text-[11px] uppercase tracking-widest text-amber-300 font-semibold">Surat ke-${meta.number} • ${meta.type} • ${meta.ayahs} Ayat</span>
+            <h1 class="font-arabic text-3xl text-white mt-1">${meta.arabic}</h1>
+            <p class="text-base font-bold text-emerald-300">${escapeHtml(meta.latin)} — ${escapeHtml(meta.meaning)}</p>
+            <div class="flex flex-wrap items-center justify-center gap-2 mt-4">
+              <button data-action="play-surah" data-surah="${meta.number}" data-qari="${qari.id}" class="px-4 py-2 rounded-full bg-emerald-500 text-black font-bold text-xs flex items-center gap-1.5">
+                <i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i> Putar Murottal (${escapeHtml(qari.name.split(' ')[0])})
+              </button>
+              <button data-action="open-add-playlist" data-surah="${meta.number}" data-qari="${qari.id}" class="px-3.5 py-2 rounded-full bg-white/10 text-white text-xs font-medium flex items-center gap-1.5">
+                <i data-lucide="list-plus" class="w-3.5 h-3.5"></i> Playlist
+              </button>
+            </div>
+          </div>
+
+          ${state.readerLoading ? `
+            <div class="space-y-3">
+              ${[1,2,3,4].map(() => `<div class="h-28 rounded-2xl skeleton"></div>`).join('')}
+            </div>
+          ` : state.readerError ? `
+            <div class="rounded-2xl p-6 bg-red-950/30 border border-red-500/30 text-center">
+              <p class="text-sm text-red-300 mb-3">${escapeHtml(state.readerError)}</p>
+              <button data-action="open-reader" data-surah="${meta.number}" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold">Coba Muat Ulang</button>
+            </div>
+          ` : state.readerData ? `
+            <div class="rounded-3xl p-3 sm:p-5 border border-theme ${readerBg} space-y-4">
+              ${meta.number !== 1 && meta.number !== 9 ? `<p class="font-arabic text-center text-2xl sm:text-3xl py-2 text-emerald-500">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>` : ''}
+              ${state.readerData.ayat.map(a => {
+                const bmKey = `${meta.number}:${a.nomorAyat}`;
+                const isBm = state.bookmarks.some(b => b.key === bmKey);
+                const isActive = state.player.activeAyah === a.nomorAyat;
+                const audioObj = a.audio || {};
+                const ayahAudio = audioObj[qari.equranKey] || audioObj['05'] || Object.values(audioObj)[0] || '';
+                return `
+                  <div class="p-4 rounded-2xl border transition ${isActive ? 'border-emerald-500 bg-emerald-500/10' : state.readerNightMode ? 'border-white/10 bg-white/[0.02]' : 'border-slate-200 bg-white'}">
+                    <div class="flex items-center justify-between mb-3">
+                      <span class="w-8 h-8 rounded-full bg-emerald-500/15 text-emerald-500 font-bold text-xs flex items-center justify-center">${a.nomorAyat}</span>
+                      <div class="flex items-center gap-2">
+                        ${ayahAudio ? `<button data-action="play-ayah" data-url="${escapeHtml(ayahAudio)}" data-ayah="${a.nomorAyat}" class="w-8 h-8 rounded-full bg-emerald-500/15 text-emerald-500 flex items-center justify-center" title="Putar Ayat"><i data-lucide="volume-2" class="w-4 h-4"></i></button>` : ''}
+                        <button data-action="toggle-bookmark" data-surah="${meta.number}" data-ayah="${a.nomorAyat}" data-latin="${escapeHtml(meta.latin)}" class="w-8 h-8 rounded-full ${isBm ? 'bg-amber-500/20 text-amber-400' : 'bg-white/5 text-zinc-400'} flex items-center justify-center" title="Bookmark Ayat">
+                          <i data-lucide="bookmark" class="w-4 h-4 ${isBm ? 'fill-current' : ''}"></i>
+                        </button>
+                      </div>
+                    </div>
+                    <p class="arabic-text text-right mb-3" style="font-size:${state.settings.arabicFontSize}px">${escapeHtml(a.teksArab)}</p>
+                    ${state.settings.showLatin && a.teksLatin ? `<p class="text-xs italic text-emerald-500 mb-1.5">${escapeHtml(a.teksLatin)}</p>` : ''}
+                    ${state.settings.showTranslation ? `<p class="text-xs sm:text-sm leading-relaxed ${state.readerNightMode ? 'text-zinc-300' : 'text-slate-700'}">${escapeHtml(a.teksIndonesia)}</p>` : ''}
+                  </div>`;
+              }).join('')}
+            </div>` : ''}
+        </div>`;
+    }
+
+    function renderAmbientView() {
+      const term = (state.ambient.search || '').toLowerCase().trim();
+      const filtered = AMBIENT_SOUNDS.filter(s => !term || s.name.toLowerCase().includes(term) || s.desc.toLowerCase().includes(term));
+      const activeCount = Object.keys(state.ambient.active).length;
+
+      return `
+        <div class="fade-in">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h1 class="text-xl font-extrabold tracking-tight">SUARA LATAR</h1>
+              <p class="text-xs text-theme-secondary">Padukan suara alam dengan murottal (${activeCount} aktif)</p>
+            </div>
+            <button data-action="save-ambient" class="px-4 py-2 rounded-full bg-gradient-to-r from-emerald-600 to-emerald-500 text-white text-xs font-bold shadow-lg flex items-center gap-1.5">
+              <i data-lucide="save" class="w-3.5 h-3.5"></i> Simpan
+            </button>
+          </div>
+
+          <div class="relative mb-4">
+            <i data-lucide="search" class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input id="ambient-search-input" type="text" value="${escapeHtml(state.ambient.search)}" placeholder="Cari suara alam (hujan, ombak, api unggun...)" class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-theme-card border border-theme text-sm focus:outline-none focus:border-emerald-500" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${filtered.map(s => {
+              const isSelected = s.id === 'none' ? activeCount === 0 : (state.ambient.active[s.id] !== undefined);
+              const vol = state.ambient.active[s.id] ?? 0.45;
+              const isDl = state.ambient.downloaded.includes(s.id) || s.id === 'none';
+              return `
+                <div class="rounded-2xl p-3.5 bg-theme-card border transition ${isSelected ? 'border-emerald-500 bg-emerald-950/25' : 'border-theme'}">
+                  <div class="flex items-center justify-between gap-3">
+                    <button data-action="toggle-ambient" data-id="${s.id}" class="flex items-center gap-3 flex-1 text-left">
+                      <div class="w-11 h-11 rounded-2xl ${isSelected ? 'bg-emerald-500 text-black' : 'bg-white/5 text-emerald-400'} flex items-center justify-center shrink-0 transition">
+                        <i data-lucide="${s.icon}" class="w-5 h-5"></i>
+                      </div>
+                      <div>
+                        <p class="text-sm font-bold">${escapeHtml(s.name)}</p>
+                        <p class="text-[11px] text-theme-secondary">${escapeHtml(s.desc)}</p>
+                      </div>
+                    </button>
+                    <div class="flex items-center gap-2 shrink-0">
+                      ${s.id !== 'none' ? `
+                        <button data-action="download-ambient" data-id="${s.id}" class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center ${isDl ? 'text-emerald-400' : 'text-zinc-400'}" title="${isDl ? 'Tersimpan offline' : 'Unduh suara'}">
+                          <i data-lucide="${isDl ? 'check-circle-2' : 'download'}" class="w-4 h-4"></i>
+                        </button>` : ''}
+                      <button data-action="toggle-ambient" data-id="${s.id}" class="w-7 h-7 rounded-full border flex items-center justify-center ${isSelected ? 'bg-emerald-500 border-emerald-400 text-black' : 'border-white/20 text-transparent'}">
+                        <i data-lucide="check" class="w-4 h-4"></i>
+                      </button>
+                    </div>
+                  </div>
+                  ${isSelected && s.id !== 'none' ? `
+                    <div class="mt-3 pt-2.5 border-t border-white/10 flex items-center gap-3">
+                      <i data-lucide="volume-1" class="w-3.5 h-3.5 text-emerald-400"></i>
+                      <input type="range" min="0" max="1" step="0.05" value="${vol}" data-ambient-vol="${s.id}" class="pro-range flex-1" />
+                      <span class="text-[11px] font-mono text-amber-300 w-9 text-right">${Math.round(vol * 100)}%</span>
+                    </div>` : ''}
+                </div>`;
+            }).join('')}
+          </div>
+        </div>`;
+    }
+
+    function renderPrayerView() {
+      const t = state.prayer.timings || FALLBACK_TIMINGS;
+      const nextP = state.prayer.nextPrayer;
+      const rows = [
+        { key: 'Imsak', label: 'Imsak', time: t.Imsak, adhan: false },
+        { key: 'Fajr', label: 'Subuh', time: t.Fajr, adhan: true },
+        { key: 'Sunrise', label: 'Terbit Matahari', time: t.Sunrise, adhan: false },
+        { key: 'Dhuhr', label: 'Zuhur', time: t.Dhuhr, adhan: true },
+        { key: 'Asr', label: 'Asar', time: t.Asr, adhan: true },
+        { key: 'Maghrib', label: 'Magrib', time: t.Maghrib, adhan: true },
+        { key: 'Isha', label: 'Isya', time: t.Isha, adhan: true }
+      ];
+
+      return `
+        <div class="fade-in space-y-5">
+          <div class="flex items-center justify-between">
+            <div>
+              <h1 class="text-xl font-extrabold">Jadwal Salat & Azan</h1>
+              <p class="text-xs text-theme-secondary">${escapeHtml(state.prayer.location.name)}</p>
+            </div>
+            <div class="flex gap-2">
+              <button data-action="detect-gps" class="px-3 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-semibold flex items-center gap-1">
+                <i data-lucide="locate-fixed" class="w-3.5 h-3.5"></i> GPS
+              </button>
+              <button data-action="open-city-picker" class="px-3 py-1.5 rounded-full bg-theme-card border border-theme text-xs font-semibold">Manual</button>
+            </div>
+          </div>
+
+          <!-- Countdown Banner -->
+          <div class="rounded-3xl p-5 bg-gradient-to-br from-emerald-950 via-[#0E1815] to-black border border-emerald-500/30 text-center">
+            <p class="text-xs text-emerald-300 font-medium">${state.prayer.hijri ? `${state.prayer.hijri.day} ${state.prayer.hijri.month.en} ${state.prayer.hijri.year} H` : 'Kalender Hijriah'}</p>
+            <p class="text-sm text-zinc-400 mt-1">Menuju Waktu <strong class="text-white">${nextP ? nextP.label : 'Subuh'}</strong></p>
+            <div id="live-prayer-countdown" class="text-4xl font-mono font-extrabold text-amber-300 my-1.5">${state.prayer.countdown}</div>
+            <button data-action="open-monthly-prayer" class="mt-2 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 text-xs font-semibold hover:bg-white/15">
+              <i data-lucide="calendar" class="w-3.5 h-3.5 text-emerald-400"></i> Lihat Jadwal Bulanan
+            </button>
+          </div>
+
+          <!-- Daily Schedule + Per-Prayer Adhan Toggle -->
+          <div class="rounded-3xl p-4 bg-theme-card border border-theme space-y-2">
+            ${rows.map(r => {
+              const isNext = nextP && nextP.key === r.key;
+              const isOn = state.adhan.enabled[r.key];
+              return `
+                <div class="flex items-center justify-between p-3 rounded-2xl ${isNext ? 'bg-emerald-500/15 border border-emerald-500/40' : 'bg-white/[0.03]'}">
+                  <div>
+                    <p class="text-sm font-bold">${r.label} ${isNext ? '<span class="text-[10px] text-amber-300 ml-1">• Berikutnya</span>' : ''}</p>
+                    <p class="text-[11px] text-theme-secondary">${r.adhan ? (isOn ? 'Azan otomatis aktif' : 'Azan dimatikan') : 'Penanda waktu'}</p>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <span class="text-base font-mono font-bold text-emerald-400">${escapeHtml(String(r.time || '--:--').split(' ')[0])}</span>
+                    ${r.adhan ? `
+                      <button data-action="toggle-prayer-adhan" data-key="${r.key}" class="w-9 h-9 rounded-full flex items-center justify-center ${isOn ? 'bg-emerald-500/20 text-emerald-400' : 'bg-white/5 text-zinc-500'}">
+                        <i data-lucide="${isOn ? 'bell-ring' : 'bell-off'}" class="w-4 h-4"></i>
+                      </button>` : '<span class="w-9"></span>'}
+                  </div>
+                </div>`;
+            }).join('')}
+          </div>
+
+          <!-- Adhan Settings & Test -->
+          <div class="rounded-3xl p-4 sm:p-5 bg-theme-card border border-theme space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="text-sm font-bold flex items-center gap-2"><i data-lucide="volume-2" class="w-4 h-4 text-amber-400"></i> Pengaturan Suara Azan</h2>
+              <button data-action="test-adhan" class="px-3.5 py-1.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-bold flex items-center gap-1.5">
+                <i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i> Tes Suara Azan
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div>
+                <label class="text-theme-secondary block mb-1">Pilihan Suara Azan</label>
+                <select id="adhan-voice-select" class="w-full p-2.5 rounded-xl bg-black/50 border border-white/10 text-white">
+                  <option value="makkah" ${state.adhan.voice==='makkah'?'selected':''}>Azan Masjidil Haram (Makkah)</option>
+                  <option value="madinah" ${state.adhan.voice==='madinah'?'selected':''}>Azan Masjid Nabawi (Madinah)</option>
+                  <option value="alaqsa" ${state.adhan.voice==='alaqsa'?'selected':''}>Azan Masjid Al-Aqsa</option>
+                  <option value="alafasy" ${state.adhan.voice==='alafasy'?'selected':''}>Azan Mishary Alafasy</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-theme-secondary block mb-1">Pengingat Sebelum Azan</label>
+                <select id="adhan-pre-select" class="w-full p-2.5 rounded-xl bg-black/50 border border-white/10 text-white">
+                  <option value="0" ${state.adhan.preReminderMin===0?'selected':''}>Tepat Waktu</option>
+                  <option value="5" ${state.adhan.preReminderMin===5?'selected':''}>5 Menit Sebelumnya</option>
+                  <option value="10" ${state.adhan.preReminderMin===10?'selected':''}>10 Menit Sebelumnya</option>
+                  <option value="15" ${state.adhan.preReminderMin===15?'selected':''}>15 Menit Sebelumnya</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-theme-secondary block mb-1">Metode Perhitungan</label>
+                <select id="prayer-method-select" class="w-full p-2.5 rounded-xl bg-black/50 border border-white/10 text-white">
+                  <option value="20" ${state.prayer.method===20?'selected':''}>Kemenag RI (Indonesia)</option>
+                  <option value="11" ${state.prayer.method===11?'selected':''}>MUIS (Singapura)</option>
+                  <option value="3" ${state.prayer.method===3?'selected':''}>Muslim World League</option>
+                  <option value="4" ${state.prayer.method===4?'selected':''}>Umm Al-Qura (Makkah)</option>
+                  <option value="5" ${state.prayer.method===5?'selected':''}>Egyptian General Authority</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-theme-secondary block mb-1">Mazhab Asar</label>
+                <select id="prayer-school-select" class="w-full p-2.5 rounded-xl bg-black/50 border border-white/10 text-white">
+                  <option value="0" ${state.prayer.school===0?'selected':''}>Syafi'i / Jumhur (Standar)</option>
+                  <option value="1" ${state.prayer.school===1?'selected':''}>Hanafi</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <span class="text-xs text-theme-secondary w-24">Volume Azan</span>
+              <input id="adhan-vol-range" type="range" min="0" max="1" step="0.05" value="${state.adhan.volume}" class="pro-range flex-1" />
+              <span class="text-xs font-mono text-amber-300 w-9 text-right">${Math.round(state.adhan.volume * 100)}%</span>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/10">
+              <button data-action="toggle-adhan-silent" class="px-3.5 py-2 rounded-xl border text-xs font-semibold ${state.adhan.silentMode ? 'bg-red-500/15 border-red-500/40 text-red-300' : 'bg-white/5 border-white/10 text-zinc-300'}">
+                Mode Senyap: ${state.adhan.silentMode ? 'AKTIF' : 'NONAKTIF'}
+              </button>
+              <button data-action="req-notif-perm" class="px-3.5 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-semibold">
+                Izin Notifikasi (${state.adhan.notifPermission})
+              </button>
+            </div>
+
+            <div class="rounded-2xl p-3 bg-amber-500/10 border border-amber-500/25 text-[11px] text-amber-200/90 leading-relaxed">
+              <strong>Catatan PWA / Browser:</strong> Pada versi web/PWA, browser membatasi pemutaran audio otomatis saat tab ditutup atau perangkat terkunci. Untuk azan latar belakang yang pasti berbunyi saat aplikasi tertutup di Android, gunakan wrapper native Android dengan <code>AlarmManager</code>, izin <code>SCHEDULE_EXACT_ALARM</code>, dan penjadwalan ulang otomatis saat perangkat restart (<code>BOOT_COMPLETED</code>).
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function renderPlaylistView() {
+      const activePl = state.playlists.find(p => p.id === state.selectedPlaylistId) || state.playlists[0];
+      return `
+        <div class="fade-in">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h1 class="text-xl font-extrabold">Daftar Putar</h1>
+              <p class="text-xs text-theme-secondary">Kelola playlist murottal pribadi Anda</p>
+            </div>
+            <button data-action="open-create-playlist" class="px-3.5 py-2 rounded-full bg-emerald-500 text-black text-xs font-bold flex items-center gap-1.5">
+              <i data-lucide="plus" class="w-4 h-4"></i> Buat Baru
+            </button>
+          </div>
+
+          <div class="flex gap-2.5 overflow-x-auto no-scrollbar mb-5 pb-1">
+            ${state.playlists.map(pl => `
+              <button data-action="select-playlist" data-id="${pl.id}" class="px-4 py-2.5 rounded-2xl shrink-0 flex items-center gap-2 text-xs font-bold border transition ${activePl && activePl.id === pl.id ? 'bg-emerald-500 text-black border-emerald-400' : 'bg-theme-card border-theme text-theme-secondary'}">
+                <i data-lucide="${pl.icon || 'list-music'}" class="w-4 h-4"></i>
+                ${escapeHtml(pl.name)} (${pl.items.length})
+              </button>`).join('')}
+          </div>
+
+          ${activePl ? `
+            <div class="rounded-3xl p-4 sm:p-5 bg-theme-card border border-theme">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-white/10">
+                <div>
+                  <h2 class="text-base font-bold">${escapeHtml(activePl.name)}</h2>
+                  <p class="text-xs text-theme-secondary">${activePl.items.length} surat tersimpan</p>
+                </div>
+                <div class="flex items-center gap-2">
+                  ${activePl.items.length ? `
+                    <button data-action="play-playlist" data-id="${activePl.id}" class="px-4 py-2 rounded-full bg-emerald-500 text-black text-xs font-bold flex items-center gap-1.5">
+                      <i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i> Putar Semua
+                    </button>` : ''}
+                  ${!activePl.preset ? `
+                    <button data-action="rename-playlist" data-id="${activePl.id}" class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-zinc-300" title="Ubah Nama"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+                    <button data-action="delete-playlist" data-id="${activePl.id}" class="w-8 h-8 rounded-full bg-red-500/15 flex items-center justify-center text-red-400" title="Hapus Playlist"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                  ` : ''}
+                </div>
+              </div>
+
+              ${activePl.items.length ? `
+                <div class="space-y-2">
+                  ${activePl.items.map((item, idx) => {
+                    const s = getSurah(item.surah);
+                    const q = getQari(item.qariId);
+                    return `
+                      <div class="p-3 rounded-2xl bg-white/[0.03] flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                          <span class="text-xs font-mono text-zinc-500 w-5">${idx + 1}</span>
+                          <div class="min-w-0">
+                            <p class="text-sm font-semibold truncate">${s.number}. ${escapeHtml(s.latin)} <span class="font-arabic text-amber-300 ml-1">${s.arabic}</span></p>
+                            <p class="text-[11px] text-theme-secondary truncate">${escapeHtml(q.name)}</p>
+                          </div>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                          <button data-action="play-surah" data-surah="${s.number}" data-qari="${q.id}" class="w-8 h-8 rounded-full bg-emerald-500/15 text-emerald-400 flex items-center justify-center"><i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i></button>
+                          <button data-action="remove-pl-item" data-pl="${activePl.id}" data-idx="${idx}" class="w-8 h-8 rounded-full bg-white/5 text-zinc-400 hover:text-red-400 flex items-center justify-center"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
+                        </div>
+                      </div>`;
+                  }).join('')}
+                </div>
+              ` : `
+                <div class="text-center py-8 text-xs text-theme-secondary">
+                  Playlist ini masih kosong. Buka halaman Qari atau Surat untuk menambahkan murottal.
+                </div>`}
+            </div>` : ''}
+        </div>`;
+    }
+
+    function renderSearchView() {
+      const q = state.universalSearch.toLowerCase().trim();
+      const matchQaris = q ? state.qaris.filter(x => x.name.toLowerCase().includes(q) || x.country.toLowerCase().includes(q)) : state.qaris.slice(0, 4);
+      const matchSurahs = q ? SURAH_LIST.filter(s => s.latin.toLowerCase().includes(q) || s.meaning.toLowerCase().includes(q) || String(s.number) === q || s.arabic.includes(q)).slice(0, 12) : SURAH_LIST.slice(0, 6);
+      const matchAmbient = q ? AMBIENT_SOUNDS.filter(a => a.name.toLowerCase().includes(q) || a.desc.toLowerCase().includes(q)) : AMBIENT_SOUNDS.slice(1, 5);
+      const matchPlaylists = q ? state.playlists.filter(p => p.name.toLowerCase().includes(q)) : state.playlists;
+
+      return `
+        <div class="fade-in space-y-5">
+          <div>
+            <h1 class="text-xl font-extrabold mb-3">Pencarian Universal</h1>
+            <div class="relative">
+              <i data-lucide="search" class="w-4 h-4 text-emerald-400 absolute left-4 top-1/2 -translate-y-1/2"></i>
+              <input id="universal-search-input" type="text" value="${escapeHtml(state.universalSearch)}" placeholder="Cari qari, nama/nomor surat, playlist, suara latar..." class="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-theme-card border border-emerald-500/30 text-sm focus:outline-none focus:border-emerald-400" />
+            </div>
+          </div>
+
+          <div class="flex gap-2 overflow-x-auto no-scrollbar">
+            ${[['all','Semua'],['qari','Qari'],['surah','Surat'],['ambient','Suara Latar'],['playlist','Playlist']].map(([k,l]) => `
+              <button data-action="set-search-cat" data-val="${k}" class="px-3.5 py-1.5 rounded-full text-xs font-semibold shrink-0 ${state.universalCat === k ? 'bg-emerald-500 text-black' : 'bg-theme-card border border-theme text-theme-secondary'}">${l}</button>
+            `).join('')}
+          </div>
+
+          ${(state.universalCat === 'all' || state.universalCat === 'qari') ? `
+            <section>
+              <h2 class="text-xs font-bold uppercase tracking-wider text-amber-300 mb-2.5">Qari (${matchQaris.length})</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                ${matchQaris.map(x => `
+                  <button data-action="open-qari" data-id="${x.id}" class="p-3 rounded-2xl bg-theme-card border border-theme flex items-center gap-3 text-left">
+                    ${renderQariAvatar(x, 'w-10 h-10 text-xs')}
+                    <div class="min-w-0"><p class="text-sm font-bold truncate">${escapeHtml(x.name)}</p><p class="text-[11px] text-theme-secondary">${escapeHtml(x.country)}</p></div>
+                  </button>`).join('') || '<p class="text-xs text-theme-secondary">Tidak ditemukan.</p>'}
+              </div>
+            </section>` : ''}
+
+          ${(state.universalCat === 'all' || state.universalCat === 'surah') ? `
+            <section>
+              <h2 class="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-2.5">Surat Al-Qur'an (${matchSurahs.length})</h2>
+              <div class="space-y-2">
+                ${matchSurahs.map(s => `
+                  <div class="p-3 rounded-2xl bg-theme-card border border-theme flex items-center justify-between">
+                    <button data-action="open-reader" data-surah="${s.number}" class="flex items-center gap-3 text-left flex-1">
+                      <span class="w-8 h-8 rounded-lg bg-emerald-500/15 text-emerald-400 text-xs font-bold flex items-center justify-center">${s.number}</span>
+                      <div><p class="text-sm font-semibold">${escapeHtml(s.latin)} (${s.arabic})</p><p class="text-[11px] text-theme-secondary">${escapeHtml(s.meaning)} • ${s.ayahs} ayat</p></div>
+                    </button>
+                    <button data-action="play-surah" data-surah="${s.number}" data-qari="${state.player.qariId}" class="w-8 h-8 rounded-full bg-emerald-500 text-black flex items-center justify-center"><i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i></button>
+                  </div>`).join('') || '<p class="text-xs text-theme-secondary">Tidak ditemukan.</p>'}
+              </div>
+            </section>` : ''}
+
+          ${(state.universalCat === 'all' || state.universalCat === 'ambient') ? `
+            <section>
+              <h2 class="text-xs font-bold uppercase tracking-wider text-amber-300 mb-2.5">Suara Latar (${matchAmbient.length})</h2>
+              <div class="flex flex-wrap gap-2">
+                ${matchAmbient.map(a => `
+                  <button data-action="toggle-ambient" data-id="${a.id}" class="px-3.5 py-2 rounded-xl bg-theme-card border border-theme text-xs font-semibold flex items-center gap-2">
+                    <i data-lucide="${a.icon}" class="w-3.5 h-3.5 text-emerald-400"></i> ${escapeHtml(a.name)}
+                  </button>`).join('') || '<p class="text-xs text-theme-secondary">Tidak ditemukan.</p>'}
+              </div>
+            </section>` : ''}
+
+          ${(state.universalCat === 'all' || state.universalCat === 'playlist') ? `
+            <section>
+              <h2 class="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-2.5">Daftar Putar (${matchPlaylists.length})</h2>
+              <div class="flex flex-wrap gap-2">
+                ${matchPlaylists.map(p => `
+                  <button data-action="select-playlist-go" data-id="${p.id}" class="px-3.5 py-2 rounded-xl bg-theme-card border border-theme text-xs font-semibold">${escapeHtml(p.name)} (${p.items.length})</button>
+                `).join('')}
+              </div>
+            </section>` : ''}
+        </div>`;
+    }
+
+    function renderSettingsView() {
+      const user = getCurrentUser();
+      return `
+        <div class="fade-in space-y-4">
+          <h1 class="text-xl font-extrabold">Pengaturan</h1>
+
+          <!-- Profile Card -->
+          <div class="rounded-3xl p-4 bg-theme-card border border-emerald-500/25 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-full bg-gradient-to-br from-emerald-600 to-amber-600 flex items-center justify-center font-bold text-white">${escapeHtml(user.full_name.slice(0,2).toUpperCase())}</div>
+              <div>
+                <p class="text-sm font-bold">${escapeHtml(user.full_name)}</p>
+                <p class="text-xs text-theme-secondary">${escapeHtml(user.email)}</p>
+                <span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-bold ${user.role === 'ADMIN' ? 'bg-amber-500/20 text-amber-300' : 'bg-emerald-500/20 text-emerald-400'}">${user.role} • ${user.approval_status}</span>
+              </div>
+            </div>
+            <button data-action="logout" class="px-3.5 py-2 rounded-xl bg-red-500/15 text-red-400 text-xs font-bold">Keluar</button>
+          </div>
+
+          ${user.role === 'ADMIN' ? `
+            <button data-action="nav" data-tab="admin" class="w-full p-4 rounded-2xl bg-gradient-to-r from-amber-600/20 to-emerald-600/20 border border-amber-500/40 flex items-center justify-between">
+              <div class="flex items-center gap-3 text-left">
+                <i data-lucide="shield-check" class="w-5 h-5 text-amber-300"></i>
+                <div><p class="text-sm font-bold text-amber-200">Buka Admin Dashboard</p><p class="text-[11px] text-zinc-300">Kelola persetujuan user, qari, banner & log</p></div>
+              </div>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-amber-300"></i>
+            </button>` : ''}
+
+          <!-- Appearance & Reading -->
+          <div class="rounded-3xl p-4 bg-theme-card border border-theme space-y-3.5 text-sm">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-emerald-400">Tampilan & Al-Qur'an</h2>
+            <div class="flex items-center justify-between">
+              <span>Tema Aplikasi</span>
+              <button data-action="toggle-theme" class="px-3.5 py-1.5 rounded-xl bg-white/10 text-xs font-semibold">
+                ${state.settings.theme === 'dark' ? 'Gelap (#000000)' : 'Terang'}
+              </button>
+            </div>
+            <div class="flex items-center justify-between">
+              <span>Efek Gelembung Sentuhan (Bubble)</span>
+              <button data-action="toggle-bubble" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold ${state.settings.bubbleEffect ? 'bg-emerald-500 text-black' : 'bg-white/10'}">
+                ${state.settings.bubbleEffect ? 'Aktif' : 'Nonaktif'}
+              </button>
+            </div>
+            <div class="flex items-center justify-between">
+              <span>Tampilkan Terjemahan Indonesia</span>
+              <button data-action="toggle-translation" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold ${state.settings.showTranslation ? 'bg-emerald-500 text-black' : 'bg-white/10'}">
+                ${state.settings.showTranslation ? 'Ya' : 'Tidak'}
+              </button>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1"><span>Ukuran Tulisan Arab</span><span class="text-amber-300 font-mono">${state.settings.arabicFontSize}px</span></div>
+              <input id="settings-font-range" type="range" min="20" max="42" step="2" value="${state.settings.arabicFontSize}" class="pro-range w-full" />
+            </div>
+          </div>
+
+          <!-- Shortcuts -->
+          <div class="rounded-3xl p-4 bg-theme-card border border-theme space-y-2 text-sm">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-amber-300 mb-2">Ibadah, Audio & Backend</h2>
+            <button data-action="nav" data-tab="ambient" class="w-full py-2.5 flex items-center justify-between border-b border-white/5">
+              <span class="flex items-center gap-2.5"><i data-lucide="cloud-rain" class="w-4 h-4 text-emerald-400"></i> Pengaturan Suara Latar</span>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-zinc-500"></i>
+            </button>
+            <button data-action="nav" data-tab="prayer" class="w-full py-2.5 flex items-center justify-between border-b border-white/5">
+              <span class="flex items-center gap-2.5"><i data-lucide="bell-ring" class="w-4 h-4 text-emerald-400"></i> Lokasi, Jadwal Salat & Azan</span>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-zinc-500"></i>
+            </button>
+            <button data-action="install-pwa" class="w-full py-2.5 flex items-center justify-between border-b border-white/5">
+              <span class="flex items-center gap-2.5"><i data-lucide="smartphone" class="w-4 h-4 text-emerald-400"></i> Install Aplikasi ke HP (PWA)</span>
+              <span class="text-xs text-emerald-400">${isStandalonePWA() ? 'Terpasang' : 'Pasang'}</span>
+            </button>
+            <button data-action="open-supabase-config" class="w-full py-2.5 flex items-center justify-between border-b border-white/5">
+              <span class="flex items-center gap-2.5"><i data-lucide="database" class="w-4 h-4 text-amber-400"></i> Koneksi Backend Supabase (PostgreSQL)</span>
+              <span class="text-xs text-emerald-400">${state.supabaseConfig.enabled ? 'Aktif' : 'Atur'}</span>
+            </button>
+            <button data-action="clear-cache" class="w-full py-2.5 flex items-center justify-between text-left">
+              <span class="flex items-center gap-2.5"><i data-lucide="hard-drive" class="w-4 h-4 text-zinc-400"></i> Hapus Cache & Riwayat Lokal</span>
+              <span class="text-xs text-zinc-400">${state.bookmarks.length} bookmark</span>
+            </button>
+          </div>
+
+          <div class="rounded-2xl p-4 bg-theme-card border border-theme text-center text-xs text-theme-secondary">
+            <p class="font-bold text-white">QURAN AUDIO – MUSLIM PRO v1.0</p>
+            <p class="mt-1">Dengarkan Al-Qur'an, Ingat Waktu Salat, Dekatkan Hati kepada Allah.</p>
+          </div>
+        </div>`;
+    }
+
+    function renderAdminView() {
+      const user = getCurrentUser();
+      if (!user || user.role !== 'ADMIN') {
+        return `<div class="p-6 text-center text-red-400">Akses ditolak. Hanya ADMIN yang dapat membuka halaman ini.</div>`;
+      }
+      const pendingCount = state.users.filter(u => u.approval_status === 'PENDING').length;
+      const approvedCount = state.users.filter(u => u.approval_status === 'APPROVED').length;
+      const uSearch = state.adminUserSearch.toLowerCase().trim();
+      const filteredUsers = state.users.filter(u => {
+        const mText = !uSearch || u.full_name.toLowerCase().includes(uSearch) || u.email.toLowerCase().includes(uSearch);
+        if (!mText) return false;
+        if (state.adminUserFilter !== 'ALL' && u.approval_status !== state.adminUserFilter) return false;
+        return true;
+      });
+
+      return `
+        <div class="fade-in space-y-5">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-[10px] uppercase tracking-wider text-amber-300 font-bold">Panel Administrator</span>
+              <h1 class="text-xl font-extrabold">Admin Dashboard</h1>
+            </div>
+            <button data-action="nav" data-tab="home" class="px-3 py-1.5 rounded-full bg-white/10 text-xs font-semibold">Tutup</button>
+          </div>
+
+          <!-- Stats -->
+          <div class="grid grid-cols-3 gap-2.5">
+            <div class="rounded-2xl p-3.5 bg-theme-card border border-amber-500/30">
+              <p class="text-[11px] text-zinc-400">Pending</p>
+              <p class="text-2xl font-extrabold text-amber-300">${pendingCount}</p>
+            </div>
+            <div class="rounded-2xl p-3.5 bg-theme-card border border-emerald-500/30">
+              <p class="text-[11px] text-zinc-400">Disetujui</p>
+              <p class="text-2xl font-extrabold text-emerald-400">${approvedCount}</p>
+            </div>
+            <div class="rounded-2xl p-3.5 bg-theme-card border border-theme">
+              <p class="text-[11px] text-zinc-400">Total Qari</p>
+              <p class="text-2xl font-extrabold">${state.qaris.length}</p>
+            </div>
+          </div>
+
+          <!-- Admin Tabs -->
+          <div class="flex gap-2 overflow-x-auto no-scrollbar">
+            ${[['users','Persetujuan User'],['qaris','Kelola Qari'],['emails','Notifikasi Email'],['logs','Log Aktivitas']].map(([k,l]) => `
+              <button data-action="set-admin-tab" data-val="${k}" class="px-3.5 py-2 rounded-full text-xs font-bold shrink-0 ${state.adminTab === k ? 'bg-amber-400 text-black' : 'bg-theme-card border border-theme text-theme-secondary'}">${l}</button>
+            `).join('')}
+          </div>
+
+          ${state.adminTab === 'users' ? `
+            <div class="space-y-3">
+              <input id="admin-user-search" type="text" value="${escapeHtml(state.adminUserSearch)}" placeholder="Cari nama atau email pengguna..." class="w-full px-4 py-2.5 rounded-2xl bg-theme-card border border-theme text-sm focus:outline-none focus:border-amber-400" />
+              <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
+                ${['ALL','PENDING','APPROVED','REJECTED','DEACTIVATED'].map(st => `
+                  <button data-action="set-admin-ufilter" data-val="${st}" class="px-3 py-1 rounded-full text-[11px] font-semibold ${state.adminUserFilter === st ? 'bg-emerald-500 text-black' : 'bg-white/5 text-zinc-400'}">${st}</button>
+                `).join('')}
+              </div>
+
+              <div class="space-y-2.5">
+                ${filteredUsers.map(u => `
+                  <div class="rounded-2xl p-4 bg-theme-card border border-theme space-y-2.5">
+                    <div class="flex items-start justify-between gap-2">
+                      <div>
+                        <p class="text-sm font-bold">${escapeHtml(u.full_name)} <span class="text-[10px] px-1.5 py-0.5 rounded bg-white/10 text-zinc-300 ml-1">${u.role}</span></p>
+                        <p class="text-xs text-theme-secondary">${escapeHtml(u.email)}</p>
+                        <p class="text-[10px] text-zinc-500 mt-0.5">Daftar: ${escapeHtml(String(u.created_at).slice(0,10))} • Email: ${u.email_verified ? 'Terverifikasi' : 'Belum'}</p>
+                      </div>
+                      <span class="px-2.5 py-1 rounded-full text-[10px] font-bold ${u.approval_status === 'APPROVED' ? 'bg-emerald-500/20 text-emerald-400' : u.approval_status === 'PENDING' ? 'bg-amber-500/20 text-amber-300' : 'bg-red-500/20 text-red-400'}">${u.approval_status}</span>
+                    </div>
+                    ${u.id !== user.id ? `
+                      <div class="flex flex-wrap gap-1.5 pt-2 border-t border-white/10">
+                        <button data-action="admin-user-status" data-id="${u.id}" data-status="APPROVED" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-[11px] font-semibold">Setujui</button>
+                        <button data-action="admin-user-status" data-id="${u.id}" data-status="REJECTED" class="px-3 py-1.5 rounded-xl bg-red-600/80 text-white text-[11px] font-semibold">Tolak</button>
+                        <button data-action="admin-user-status" data-id="${u.id}" data-status="DEACTIVATED" class="px-3 py-1.5 rounded-xl bg-white/10 text-zinc-200 text-[11px] font-semibold">Nonaktifkan</button>
+                        <button data-action="admin-user-role" data-id="${u.id}" class="px-3 py-1.5 rounded-xl bg-amber-500/15 text-amber-300 text-[11px] font-semibold">Ubah Role</button>
+                        <button data-action="admin-user-delete" data-id="${u.id}" class="px-3 py-1.5 rounded-xl bg-red-950 text-red-300 text-[11px] font-semibold">Hapus</button>
+                      </div>` : '<p class="text-[10px] text-zinc-500">Akun admin aktif saat ini</p>'}
+                  </div>`).join('')}
+              </div>
+            </div>
+          ` : state.adminTab === 'qaris' ? `
+            <div class="space-y-3">
+              <button data-action="open-add-qari" class="w-full py-3 rounded-2xl bg-emerald-600 text-white text-xs font-bold flex items-center justify-center gap-2">
+                <i data-lucide="user-plus" class="w-4 h-4"></i> Tambah Qari Baru
+              </button>
+              <div class="space-y-2">
+                ${state.qaris.map(q => `
+                  <div class="p-3 rounded-2xl bg-theme-card border border-theme flex items-center justify-between">
+                    <div><p class="text-sm font-bold">${escapeHtml(q.name)}</p><p class="text-[11px] text-theme-secondary">${escapeHtml(q.country)} • ${escapeHtml(q.listeners || '-')}</p></div>
+                    <button data-action="admin-del-qari" data-id="${q.id}" class="px-2.5 py-1 rounded-lg bg-red-500/15 text-red-400 text-xs">Hapus</button>
+                  </div>`).join('')}
+              </div>
+            </div>
+          ` : state.adminTab === 'emails' ? `
+            <div class="space-y-2.5">
+              ${state.emailOutbox.map(em => `
+                <div class="p-3.5 rounded-2xl bg-theme-card border border-theme text-xs">
+                  <div class="flex justify-between font-bold mb-1"><span class="text-emerald-400">${escapeHtml(em.subject)}</span><span class="text-zinc-500">${escapeHtml(em.sentAt)}</span></div>
+                  <p class="text-[11px] text-amber-300 mb-1">Kepada: ${escapeHtml(em.to)}</p>
+                  <p class="text-theme-secondary leading-relaxed">${escapeHtml(em.body)}</p>
+                </div>`).join('')}
+            </div>
+          ` : `
+            <div class="space-y-2">
+              ${state.adminLogs.map(l => `
+                <div class="p-3 rounded-2xl bg-theme-card border border-theme text-xs flex justify-between gap-2">
+                  <span><strong class="text-amber-300">${escapeHtml(l.actor)}</strong>: ${escapeHtml(l.action)}</span>
+                  <span class="text-zinc-500 shrink-0">${escapeHtml(l.time)}</span>
+                </div>`).join('')}
+            </div>`}
+        </div>`;
+    }
+
+    // =========================================================================
+    // 13. FLOATING MINI PLAYER & FULL-SCREEN PLAYER (SECTION 4 & 12)
+    // =========================================================================
+    function renderMiniPlayerHTML() {
+      const q = getQari(state.player.qariId);
+      const s = getSurah(state.player.surah);
+      const pct = state.player.duration > 0 ? (state.player.currentTime / state.player.duration) * 100 : 0;
+      return `
+        <div class="fixed bottom-[74px] left-1/2 -translate-x-1/2 w-[94%] max-w-2xl z-40">
+          <div class="glass-player rounded-2xl px-3 py-2.5 shadow-2xl overflow-hidden">
+            <div class="flex items-center justify-between gap-3">
+              <button data-action="open-full-player" class="flex items-center gap-3 min-w-0 flex-1 text-left">
+                ${renderQariAvatar(q, 'w-10 h-10 text-xs')}
+                <div class="min-w-0">
+                  <p class="text-xs sm:text-sm font-bold truncate flex items-center gap-1.5">
+                    ${s.number}. ${escapeHtml(s.latin)}
+                    ${state.player.isPlaying ? `<span class="inline-flex items-end gap-0.5 h-3.5"><span class="eq-bar w-0.5 bg-emerald-400 rounded"></span><span class="eq-bar w-0.5 bg-amber-300 rounded"></span><span class="eq-bar w-0.5 bg-emerald-400 rounded"></span></span>` : ''}
+                  </p>
+                  <p class="text-[11px] text-theme-secondary truncate">${escapeHtml(q.name)}</p>
+                </div>
+              </button>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button data-action="prev-surah" class="w-8 h-8 rounded-full hover:bg-white/10 flex items-center justify-center"><i data-lucide="skip-back" class="w-4 h-4"></i></button>
+                <button data-action="toggle-play" class="w-10 h-10 rounded-full bg-emerald-500 text-black flex items-center justify-center shadow-md">
+                  <i data-lucide="${state.player.isPlaying ? 'pause' : 'play'}" class="w-4 h-4 fill-current ${state.player.isPlaying ? '' : 'ml-0.5'}"></i>
+                </button>
+                <button data-action="next-surah" class="w-8 h-8 rounded-full hover:bg-white/10 flex items-center justify-center"><i data-lucide="skip-forward" class="w-4 h-4"></i></button>
+              </div>
+            </div>
+            <div class="mt-2 h-1 w-full bg-white/10 rounded-full overflow-hidden">
+              <div id="mini-progress-fill" class="h-full bg-gradient-to-r from-emerald-400 to-amber-400 transition-all duration-200" style="width:${pct}%"></div>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function renderFullPlayerHTML() {
+      const q = getQari(state.player.qariId);
+      const s = getSurah(state.player.surah);
+      const pct = state.player.duration > 0 ? (state.player.currentTime / state.player.duration) * 100 : 0;
+      const dlUrl = q.audioUrl(s.number);
+      return `
+        <div class="fixed inset-0 z-50 bg-gradient-to-b from-[#0C1D17] via-[#050807] to-black text-white flex flex-col justify-between p-5 sm:p-8 overflow-y-auto fade-in">
+          <!-- Top Bar -->
+          <div class="flex items-center justify-between max-w-lg w-full mx-auto">
+            <button data-action="close-full-player" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center"><i data-lucide="chevron-down" class="w-5 h-5"></i></button>
+            <div class="text-center">
+              <p class="text-[10px] uppercase tracking-widest text-emerald-400 font-bold">Sedang Memutar</p>
+              <p class="text-xs text-zinc-400">QURAN AUDIO – MUSLIM PRO</p>
+            </div>
+            <button data-action="open-reader-from-player" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center" title="Baca Ayat"><i data-lucide="book-open" class="w-4 h-4 text-amber-300"></i></button>
+          </div>
+
+          <!-- Center Artwork -->
+          <div class="flex flex-col items-center text-center my-6 max-w-lg w-full mx-auto">
+            <div class="p-1.5 rounded-full bg-gradient-to-tr from-emerald-500 via-amber-400 to-emerald-700 shadow-2xl shadow-emerald-950/80">
+              ${renderQariAvatar(q, 'w-44 h-44 sm:w-52 sm:h-52 text-4xl')}
+            </div>
+            <p class="font-arabic text-3xl text-amber-300 mt-5">${s.arabic}</p>
+            <h2 class="text-2xl font-extrabold mt-1">${s.number}. ${escapeHtml(s.latin)}</h2>
+            <p class="text-sm text-emerald-300 font-medium mt-0.5">${escapeHtml(q.name)}</p>
+            <p class="text-xs text-zinc-400 mt-0.5">${escapeHtml(s.meaning)} • ${s.ayahs} Ayat • ${s.type}</p>
+          </div>
+
+          <!-- Controls -->
+          <div class="max-w-lg w-full mx-auto space-y-5">
+            <div>
+              <input id="full-progress-range" type="range" min="0" max="100" step="0.1" value="${pct}" class="pro-range w-full" />
+              <div class="flex justify-between text-[11px] font-mono text-zinc-400 mt-1.5">
+                <span id="full-time-cur">${formatTime(state.player.currentTime)}</span>
+                <span id="full-time-dur">${formatTime(state.player.duration)}</span>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between px-2">
+              <button data-action="toggle-shuffle" class="w-10 h-10 rounded-full flex items-center justify-center ${state.player.shuffle ? 'text-emerald-400 bg-emerald-500/15' : 'text-zinc-400'}">
+                <i data-lucide="shuffle" class="w-5 h-5"></i>
+              </button>
+              <button data-action="prev-surah" class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center"><i data-lucide="skip-back" class="w-6 h-6"></i></button>
+              <button data-action="toggle-play" class="w-16 h-16 rounded-full bg-gradient-to-br from-emerald-400 to-emerald-600 text-black flex items-center justify-center shadow-xl shadow-emerald-500/30">
+                <i data-lucide="${state.player.isPlaying ? 'pause' : 'play'}" class="w-7 h-7 fill-current ${state.player.isPlaying ? '' : 'ml-1'}"></i>
+              </button>
+              <button data-action="next-surah" class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center"><i data-lucide="skip-forward" class="w-6 h-6"></i></button>
+              <button data-action="cycle-repeat" class="w-10 h-10 rounded-full flex items-center justify-center relative ${state.player.repeatMode !== 'off' ? 'text-amber-300 bg-amber-500/15' : 'text-zinc-400'}">
+                <i data-lucide="${state.player.repeatMode === 'one' ? 'repeat-1' : 'repeat'}" class="w-5 h-5"></i>
+              </button>
+            </div>
+
+            <!-- Extra Controls: Speed, Volume, Ambient, Playlist, Download -->
+            <div class="flex items-center gap-3 pt-2">
+              <i data-lucide="volume-2" class="w-4 h-4 text-zinc-400"></i>
+              <input id="full-volume-range" type="range" min="0" max="1" step="0.05" value="${state.player.volume}" class="pro-range flex-1" />
+              <button data-action="cycle-speed" class="px-2.5 py-1 rounded-lg bg-white/10 text-xs font-mono font-bold text-amber-300">${state.player.speed}x</button>
+            </div>
+
+            <div class="grid grid-cols-4 gap-2 pt-1 text-[11px]">
+              <button data-action="open-ambient-from-player" class="py-2.5 rounded-xl bg-white/5 flex flex-col items-center gap-1 hover:bg-white/10">
+                <i data-lucide="cloud-rain" class="w-4 h-4 text-emerald-400"></i> Suara Latar
+              </button>
+              <button data-action="open-add-playlist" data-surah="${s.number}" data-qari="${q.id}" class="py-2.5 rounded-xl bg-white/5 flex flex-col items-center gap-1 hover:bg-white/10">
+                <i data-lucide="list-plus" class="w-4 h-4 text-amber-300"></i> Playlist
+              </button>
+              <a href="${escapeHtml(dlUrl)}" target="_blank" rel="noopener noreferrer" download="Surah-${s.number}-${q.id}.mp3" class="py-2.5 rounded-xl bg-white/5 flex flex-col items-center gap-1 hover:bg-white/10">
+                <i data-lucide="download" class="w-4 h-4 text-emerald-400"></i> Unduh MP3
+              </a>
+              <button data-action="toggle-fav-qari" data-id="${q.id}" class="py-2.5 rounded-xl bg-white/5 flex flex-col items-center gap-1 hover:bg-white/10">
+                <i data-lucide="heart" class="w-4 h-4 ${state.favoriteQariIds.includes(q.id) ? 'text-amber-400 fill-current' : 'text-zinc-300'}"></i> Favorit
+              </button>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    // =========================================================================
+    // 14. MODALS (CITY PICKER, MONTHLY PRAYER, PLAYLIST, ADD QARI, SUPABASE)
+    // =========================================================================
+    function renderModalHTML() {
+      if (!state.modal) return '';
+      const { type, data } = state.modal;
+      let inner = '';
+
+      if (type === 'city_picker') {
+        inner = `
+          <h3 class="text-base font-bold mb-3">Pilih Lokasi Manual</h3>
+          <div class="space-y-1.5 max-h-64 overflow-y-auto mb-3">
+            ${PRESET_CITIES.map((c, i) => `
+              <button data-action="select-city" data-idx="${i}" class="w-full p-3 rounded-xl bg-white/5 hover:bg-emerald-500/20 text-left text-xs font-semibold flex justify-between">
+                <span>${escapeHtml(c.name)}</span><span class="text-zinc-500">${c.lat}, ${c.lng}</span>
+              </button>`).join('')}
+          </div>`;
+      } else if (type === 'monthly_prayer') {
+        inner = `
+          <h3 class="text-base font-bold mb-1">Jadwal Salat Bulanan</h3>
+          <p class="text-xs text-theme-secondary mb-3">${escapeHtml(state.prayer.location.name)}</p>
+          ${state.prayer.monthly ? `
+            <div class="max-h-72 overflow-y-auto text-[11px]">
+              <table class="w-full text-left">
+                <thead class="sticky top-0 bg-zinc-900 text-emerald-400">
+                  <tr><th class="p-1.5">Tgl</th><th class="p-1.5">Subuh</th><th class="p-1.5">Zuhur</th><th class="p-1.5">Asar</th><th class="p-1.5">Magrib</th><th class="p-1.5">Isya</th></tr>
+                </thead>
+                <tbody class="divide-y divide-white/5">
+                  ${state.prayer.monthly.map(d => `
+                    <tr>
+                      <td class="p-1.5 font-semibold">${escapeHtml(d.date.gregorian.day)}</td>
+                      <td class="p-1.5">${escapeHtml(d.timings.Fajr.split(' ')[0])}</td>
+                      <td class="p-1.5">${escapeHtml(d.timings.Dhuhr.split(' ')[0])}</td>
+                      <td class="p-1.5">${escapeHtml(d.timings.Asr.split(' ')[0])}</td>
+                      <td class="p-1.5">${escapeHtml(d.timings.Maghrib.split(' ')[0])}</td>
+                      <td class="p-1.5">${escapeHtml(d.timings.Isha.split(' ')[0])}</td>
+                    </tr>`).join('')}
+                </tbody>
+              </table>
+            </div>` : `<p class="text-xs text-center py-6 text-theme-secondary">Memuat jadwal bulanan dari AlAdhan API...</p>`}`;
+      } else if (type === 'create_playlist') {
+        inner = `
+          <h3 class="text-base font-bold mb-3">Buat Daftar Putar Baru</h3>
+          <form id="create-pl-form" class="space-y-3">
+            <input id="new-pl-name" type="text" required placeholder="Contoh: Hafalan Juz 30" class="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-white/15 text-sm text-white" />
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-500 text-black font-bold text-xs">Simpan Playlist</button>
+          </form>`;
+      } else if (type === 'add_playlist') {
+        const s = getSurah(data.surah);
+        inner = `
+          <h3 class="text-base font-bold mb-1">Tambahkan ke Playlist</h3>
+          <p class="text-xs text-theme-secondary mb-3">${s.number}. ${escapeHtml(s.latin)}</p>
+          <div class="space-y-2">
+            ${state.playlists.map(pl => `
+              <button data-action="confirm-add-pl" data-pl="${pl.id}" data-surah="${data.surah}" data-qari="${data.qariId}" class="w-full p-3 rounded-xl bg-white/5 hover:bg-emerald-500/20 text-left text-xs font-bold flex justify-between">
+                <span>${escapeHtml(pl.name)}</span><span class="text-emerald-400">+ Tambah</span>
+              </button>`).join('')}
+          </div>`;
+      } else if (type === 'add_qari') {
+        inner = `
+          <h3 class="text-base font-bold mb-3">Tambah Qari Baru (Admin)</h3>
+          <form id="add-qari-form" class="space-y-2.5 text-xs">
+            <input id="aq-name" type="text" required placeholder="Nama Lengkap Qari" class="w-full px-3 py-2.5 rounded-xl bg-black/50 border border-white/15 text-white" />
+            <input id="aq-country" type="text" required placeholder="Negara Asal (mis: Arab Saudi / Mesir)" class="w-full px-3 py-2.5 rounded-xl bg-black/50 border border-white/15 text-white" />
+            <input id="aq-bio" type="text" required placeholder="Biografi singkat" class="w-full px-3 py-2.5 rounded-xl bg-black/50 border border-white/15 text-white" />
+            <input id="aq-server" type="url" placeholder="Base URL Server MP3 (opsional, mis: https://server8.mp3quran.net/afs/)" class="w-full px-3 py-2.5 rounded-xl bg-black/50 border border-white/15 text-white" />
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-500 text-black font-bold">Simpan Qari</button>
+          </form>`;
+      } else if (type === 'supabase_config') {
+        inner = `
+          <h3 class="text-base font-bold mb-1">Konfigurasi Supabase (PostgreSQL + RLS)</h3>
+          <p class="text-[11px] text-theme-secondary mb-3">Masukkan Project URL & Anon Key dari Supabase Anda. File <code>supabase_schema.sql</code> tersedia dalam paket ZIP untuk membuat tabel <code>profiles</code> dan kebijakan RLS.</p>
+          <form id="supabase-form" class="space-y-2.5 text-xs">
+            <input id="sb-url" type="url" value="${escapeHtml(state.supabaseConfig.url)}" placeholder="https://xxxx.supabase.co" class="w-full px-3 py-2.5 rounded-xl bg-black/50 border border-white/15 text-white" />
+            <input id="sb-key" type="text" value="${escapeHtml(state.supabaseConfig.anonKey)}" placeholder="Supabase Anon Public Key" class="w-full px-3 py-2.5 rounded-xl bg-black/50 border border-white/15 text-white" />
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-500 text-black font-bold">Simpan Konfigurasi</button>
+          </form>`;
+      }
+
+      return `
+        <div class="fixed inset-0 z-[60] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 fade-in">
+          <div class="w-full max-w-md rounded-3xl bg-theme-card border border-theme p-5 shadow-2xl relative">
+            <button data-action="close-modal" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+            ${inner}
+          </div>
+        </div>`;
+    }
+
+    // =========================================================================
+    // 15. MAIN SHELL RENDER
+    // =========================================================================
+    function render() {
+      const root = document.getElementById('app');
+      const user = getCurrentUser();
+
+      // Strict Auth Gate (Section 18)
+      if (!user || user.approval_status !== 'APPROVED') {
+        root.innerHTML = renderAuthGate();
+        refreshIcons();
+        return;
+      }
+
+      let content = '';
+      if (state.tab === 'home') content = renderHomeView();
+      else if (state.tab === 'qari') content = renderQariView();
+      else if (state.tab === 'surah_list') content = renderSurahListView();
+      else if (state.tab === 'reader') content = renderReaderView();
+      else if (state.tab === 'ambient') content = renderAmbientView();
+      else if (state.tab === 'prayer') content = renderPrayerView();
+      else if (state.tab === 'playlist') content = renderPlaylistView();
+      else if (state.tab === 'search') content = renderSearchView();
+      else if (state.tab === 'settings') content = renderSettingsView();
+      else if (state.tab === 'admin') content = renderAdminView();
+
+      const navItems = [
+        { id: 'home', label: 'Beranda', icon: 'home' },
+        { id: 'qari', label: 'Qari', icon: 'mic' },
+        { id: 'playlist', label: 'Daftar Putar', icon: 'list-music' },
+        { id: 'settings', label: 'Pengaturan', icon: 'settings' },
+        { id: 'search', label: 'Cari', icon: 'search' }
+      ];
+
+      root.innerHTML = `
+        <div class="max-w-3xl mx-auto px-4 pt-4 pb-44 min-h-screen">
+          ${content}
+        </div>
+
+        <div id="player-overlay-host">
+          ${renderMiniPlayerHTML()}
+          ${state.fullPlayerOpen ? renderFullPlayerHTML() : ''}
+        </div>
+
+        <!-- Bottom Navigation (Blurred Transparent - Section 12) -->
+        <nav class="fixed bottom-0 inset-x-0 z-40 glass-nav px-2 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
+          <div class="max-w-2xl mx-auto grid grid-cols-5 gap-1">
+            ${navItems.map(n => {
+              const active = state.tab === n.id || (n.id === 'home' && ['surah_list','reader','ambient','prayer'].includes(state.tab));
+              return `
+                <button data-action="nav" data-tab="${n.id}" class="flex flex-col items-center justify-center py-1.5 rounded-2xl transition ${active ? 'text-emerald-400' : 'text-zinc-400 hover:text-white'}">
+                  <i data-lucide="${n.icon}" class="w-5 h-5 ${active ? 'stroke-[2.4]' : ''}"></i>
+                  <span class="text-[10px] font-semibold mt-1">${n.label}</span>
+                </button>`;
+            }).join('')}
+          </div>
+        </nav>
+
+        ${renderModalHTML()}
+      `;
+      refreshIcons();
+    }
+
+    // =========================================================================
+    // 16. EVENT DELEGATION (EVERY BUTTON, INPUT & FORM WORKS)
+    // =========================================================================
+    document.addEventListener('click', async (e) => {
+      const btn = e.target.closest('[data-action]');
+      if (!btn) return;
+      const act = btn.dataset.action;
+
+      // --- AUTH ACTIONS ---
+      if (act === 'set-auth-view') { state.authView = btn.dataset.view; render(); }
+      else if (act === 'toggle-pass') {
+        const inp = document.getElementById(btn.dataset.target);
+        if (inp) inp.type = inp.type === 'password' ? 'text' : 'password';
+      }
+      else if (act === 'confirm-email-verify') {
+        const u = state.users.find(x => x.email === state.pendingVerifyEmail);
+        if (u) {
+          u.email_verified = true;
+          u.approval_status = 'PENDING';
+          saveUsers();
+          state.emailOutbox.unshift({ id: 'em-' + Date.now(), to: u.email, subject: 'Email Terverifikasi', body: 'Email Anda berhasil diverifikasi. Akun Anda kini masuk status MENUNGGU PERSETUJUAN ADMIN.', sentAt: new Date().toLocaleString('id-ID') });
+          safeStorage.set('emailOutbox', state.emailOutbox);
+          state.currentUserId = u.id;
+          safeStorage.set('currentUserId', u.id);
+          state.pendingVerifyEmail = null;
+          showToast('Email terverifikasi! Menunggu persetujuan admin.', 'success');
+          render();
+        }
+      }
+      else if (act === 'check-approval-status') {
+        const u = getCurrentUser();
+        if (u && u.approval_status === 'APPROVED') {
+          showToast('Alhamdulillah! Akun Anda telah disetujui.', 'success');
+          render();
+        } else {
+          showToast(`Status akun saat ini: ${u ? u.approval_status : 'PENDING'}.`, 'info');
+        }
+      }
+
+      else if (act === 'logout') {
+        audioEl.pause();
+        ambientEngine.stopAll();
+        state.player.isPlaying = false;
+        state.currentUserId = null;
+        safeStorage.set('currentUserId', null);
+        state.authView = 'login';
+        showToast('Anda telah keluar dari akun.', 'info');
+        render();
+      }
+
+      // --- NAVIGATION ---
+      else if (act === 'nav') {
+        state.tab = btn.dataset.tab;
+        state.selectedQariId = null;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        render();
+      }
+      else if (act === 'open-qari') { state.tab = 'qari'; state.selectedQariId = btn.dataset.id; window.scrollTo({ top: 0, behavior: 'smooth' }); render(); }
+      else if (act === 'close-qari') { state.selectedQariId = null; render(); }
+      else if (act === 'open-reader') { loadSurahReader(btn.dataset.surah); }
+      else if (act === 'open-reader-from-player') { state.fullPlayerOpen = false; loadSurahReader(state.player.surah); }
+      else if (act === 'open-ambient-from-player') { state.fullPlayerOpen = false; state.tab = 'ambient'; render(); }
+
+      // --- PLAYER CONTROLS ---
+      else if (act === 'play-surah') { playSurah(Number(btn.dataset.surah), btn.dataset.qari, true); }
+      else if (act === 'play-ayah') { playSingleAyahAudio(btn.dataset.url, Number(btn.dataset.ayah)); }
+      else if (act === 'toggle-play') { togglePlayPause(); }
+      else if (act === 'next-surah') { playNextSurah(); }
+      else if (act === 'prev-surah') { playPrevSurah(); }
+      else if (act === 'open-full-player') { state.fullPlayerOpen = true; renderPlayerBars(); }
+      else if (act === 'close-full-player') { state.fullPlayerOpen = false; renderPlayerBars(); }
+      else if (act === 'toggle-shuffle') {
+        state.player.shuffle = !state.player.shuffle;
+        showToast(`Shuffle ${state.player.shuffle ? 'Aktif' : 'Nonaktif'}`, 'info');
+        renderPlayerBars();
+      }
+      else if (act === 'cycle-repeat') {
+        const order = ['off', 'one', 'all'];
+        state.player.repeatMode = order[(order.indexOf(state.player.repeatMode) + 1) % 3];
+        showToast(`Mode Repeat: ${state.player.repeatMode === 'one' ? 'Satu Surat' : state.player.repeatMode === 'all' ? 'Semua' : 'Mati'}`, 'info');
+        renderPlayerBars();
+      }
+      else if (act === 'cycle-speed') {
+        const speeds = [0.75, 1.0, 1.25, 1.5];
+        state.player.speed = speeds[(speeds.indexOf(state.player.speed) + 1) % speeds.length];
+        audioEl.playbackRate = state.player.speed;
+        renderPlayerBars();
+      }
+
+      // --- QARI & SURAH FILTERS ---
+      else if (act === 'toggle-fav-qari') {
+        const id = btn.dataset.id;
+        if (state.favoriteQariIds.includes(id)) state.favoriteQariIds = state.favoriteQariIds.filter(x => x !== id);
+        else state.favoriteQariIds.push(id);
+        safeStorage.set('favQaris', state.favoriteQariIds);
+        render();
+      }
+      else if (act === 'filter-qari') { state.qariFilter = btn.dataset.val; render(); }
+      else if (act === 'filter-surah') { state.surahFilter = btn.dataset.val; render(); }
+      else if (act === 'set-search-cat') { state.universalCat = btn.dataset.val; render(); }
+      else if (act === 'load-mp3quran-qaris') {
+        showToast('Memuat katalog qari global dari MP3Quran API...', 'info');
+        try {
+          const res = await fetch('https://www.mp3quran.net/api/v3/reciters?language=eng');
+          const j = await res.json();
+          if (j && Array.isArray(j.reciters)) {
+            let added = 0;
+            for (const r of j.reciters.slice(0, 25)) {
+              const moshaf = r.moshaf && r.moshaf[0];
+              if (!moshaf || !moshaf.server) continue;
+              const qid = 'mp3q_' + r.id;
+              if (state.qaris.some(x => x.id === qid || x.name.toLowerCase() === r.name.toLowerCase())) continue;
+              const srv = moshaf.server.endsWith('/') ? moshaf.server : moshaf.server + '/';
+              state.qaris.push({
+                id: qid, name: r.name, country: 'Global (MP3Quran)', region: 'Internasional',
+                bio: `${moshaf.name || 'Murottal lengkap'} • ${moshaf.surah_total || 114} surat.`,
+                listeners: 'MP3Quran', tags: ['internasional', 'baru'],
+                initials: r.name.slice(0, 2).toUpperCase(), gradient: 'from-emerald-700 to-teal-950',
+                customServer: srv,
+                audioUrl: (s) => `${srv}${pad3(s)}.mp3`
+              });
+              added++;
+            }
+            showToast(`Berhasil menambahkan ${added} qari dari MP3Quran!`, 'success');
+            render();
+          }
+        } catch (err) {
+          showToast('Gagal memuat MP3Quran API saat ini.', 'error');
+        }
+      }
+
+      // --- READER CONTROLS ---
+      else if (act === 'toggle-reader-mode') { state.readerNightMode = !state.readerNightMode; render(); }
+      else if (act === 'font-inc') { state.settings.arabicFontSize = Math.min(44, state.settings.arabicFontSize + 2); saveSettings(); render(); }
+      else if (act === 'font-dec') { state.settings.arabicFontSize = Math.max(18, state.settings.arabicFontSize - 2); saveSettings(); render(); }
+      else if (act === 'toggle-bookmark') {
+        const key = `${btn.dataset.surah}:${btn.dataset.ayah}`;
+        if (state.bookmarks.some(b => b.key === key)) {
+          state.bookmarks = state.bookmarks.filter(b => b.key !== key);
+          showToast('Bookmark dihapus.', 'info');
+        } else {
+          state.bookmarks.push({ key, surah: Number(btn.dataset.surah), ayah: Number(btn.dataset.ayah), latin: btn.dataset.latin });
+          showToast(`Ayat ${btn.dataset.latin}:${btn.dataset.ayah} di-bookmark!`, 'success');
+        }
+        safeStorage.set('bookmarks', state.bookmarks);
+        render();
+      }
+
+      // --- AMBIENT SOUNDS ---
+      else if (act === 'toggle-ambient') {
+        const id = btn.dataset.id;
+        if (id === 'none') {
+          state.ambient.active = {};
+          ambientEngine.stopAll();
+        } else if (state.ambient.active[id] !== undefined) {
+          delete state.ambient.active[id];
+          ambientEngine.stop(id);
+        } else {
+          state.ambient.active[id] = 0.45;
+          ambientEngine.start(id, 0.45);
+        }
+        render();
+      }
+      else if (act === 'download-ambient') {
+        const id = btn.dataset.id;
+        if (!state.ambient.downloaded.includes(id)) {
+          state.ambient.downloaded.push(id);
+          safeStorage.set('ambient', state.ambient);
+          showToast('Suara latar disimpan untuk pemutaran instan.', 'success');
+          render();
+        }
+      }
+      else if (act === 'save-ambient') {
+        safeStorage.set('ambient', state.ambient);
+        showToast('Pengaturan suara latar berhasil disimpan!', 'success');
+      }
+
+      // --- PRAYER & ADHAN ---
+      else if (act === 'detect-gps') { detectGPSLocation(); }
+      else if (act === 'open-city-picker') { state.modal = { type: 'city_picker' }; render(); }
+      else if (act === 'select-city') {
+        const city = PRESET_CITIES[Number(btn.dataset.idx)];
+        if (city) {
+          state.prayer.location = city;
+          safeStorage.set('prayerLoc', city);
+          state.modal = null;
+          showToast(`Lokasi diatur ke ${city.name}`, 'success');
+          fetchPrayerTimes();
+        }
+      }
+      else if (act === 'open-monthly-prayer') {
+        state.modal = { type: 'monthly_prayer' };
+        render();
+        fetchMonthlyPrayer();
+      }
+      else if (act === 'toggle-prayer-adhan') {
+        const k = btn.dataset.key;
+        state.adhan.enabled[k] = !state.adhan.enabled[k];
+        safeStorage.set('adhan', state.adhan);
+        render();
+      }
+      else if (act === 'test-adhan') {
+        ambientEngine.playAdhanChime(state.adhan.volume, state.adhan.voice);
+        showToast(`Memutar tes suara azan (${state.adhan.voice.toUpperCase()})...`, 'success');
+      }
+      else if (act === 'toggle-adhan-silent') {
+        state.adhan.silentMode = !state.adhan.silentMode;
+        safeStorage.set('adhan', state.adhan);
+        render();
+      }
+      else if (act === 'req-notif-perm') {
+        if (typeof Notification === 'undefined') {
+          showToast('Browser ini tidak mendukung Web Notification.', 'warning');
+        } else {
+          const res = await Notification.requestPermission();
+          state.adhan.notifPermission = res;
+          safeStorage.set('adhan', state.adhan);
+          showToast(`Izin notifikasi: ${res}`, res === 'granted' ? 'success' : 'warning');
+          render();
+        }
+      }
+
+      // --- PLAYLISTS ---
+      else if (act === 'select-playlist') { state.selectedPlaylistId = btn.dataset.id; render(); }
+      else if (act === 'select-playlist-go') { state.selectedPlaylistId = btn.dataset.id; state.tab = 'playlist'; render(); }
+      else if (act === 'open-create-playlist') { state.modal = { type: 'create_playlist' }; render(); }
+      else if (act === 'open-add-playlist') { state.modal = { type: 'add_playlist', data: { surah: Number(btn.dataset.surah), qariId: btn.dataset.qari } }; render(); }
+      else if (act === 'confirm-add-pl') {
+        const pl = state.playlists.find(p => p.id === btn.dataset.pl);
+        if (pl) {
+          pl.items.push({ surah: Number(btn.dataset.surah), qariId: btn.dataset.qari });
+          safeStorage.set('playlists', state.playlists);
+          state.modal = null;
+          showToast(`Ditambahkan ke playlist "${pl.name}"`, 'success');
+          render();
+        }
+      }
+      else if (act === 'play-playlist') {
+        const pl = state.playlists.find(p => p.id === btn.dataset.id);
+        if (pl && pl.items.length) {
+          state.player.queue = pl.items.map(i => i.surah);
+          state.player.repeatMode = 'all';
+          playSurah(pl.items[0].surah, pl.items[0].qariId, true);
+        }
+      }
+      else if (act === 'remove-pl-item') {
+        const pl = state.playlists.find(p => p.id === btn.dataset.pl);
+        if (pl) {
+          pl.items.splice(Number(btn.dataset.idx), 1);
+          safeStorage.set('playlists', state.playlists);
+          render();
+        }
+      }
+      else if (act === 'delete-playlist') {
+        state.playlists = state.playlists.filter(p => p.id !== btn.dataset.id);
+        state.selectedPlaylistId = state.playlists[0]?.id || null;
+        safeStorage.set('playlists', state.playlists);
+        showToast('Playlist dihapus.', 'info');
+        render();
+      }
+      else if (act === 'rename-playlist') {
+        const pl = state.playlists.find(p => p.id === btn.dataset.id);
+        if (pl) {
+          pl.name = pl.name + ' ★';
+          safeStorage.set('playlists', state.playlists);
+          showToast(`Nama playlist diperbarui menjadi "${pl.name}"`, 'success');
+          render();
+        }
+      }
+
+      // --- SETTINGS ---
+      else if (act === 'toggle-theme') {
+        state.settings.theme = state.settings.theme === 'dark' ? 'light' : 'dark';
+        saveSettings(); applyTheme(); render();
+      }
+      else if (act === 'toggle-bubble') { state.settings.bubbleEffect = !state.settings.bubbleEffect; saveSettings(); render(); }
+      else if (act === 'toggle-translation') { state.settings.showTranslation = !state.settings.showTranslation; saveSettings(); render(); }
+      else if (act === 'open-supabase-config') { state.modal = { type: 'supabase_config' }; render(); }
+      else if (act === 'clear-cache') {
+        state.bookmarks = [];
+        safeStorage.set('bookmarks', []);
+        showToast('Cache & bookmark lokal dibersihkan.', 'info');
+        render();
+      }
+
+      // --- ADMIN DASHBOARD ---
+      else if (act === 'set-admin-tab') { state.adminTab = btn.dataset.val; render(); }
+      else if (act === 'set-admin-ufilter') { state.adminUserFilter = btn.dataset.val; render(); }
+      else if (act === 'open-add-qari') { state.modal = { type: 'add_qari' }; render(); }
+      else if (act === 'admin-del-qari') {
+        if (state.qaris.length <= 1) return;
+        state.qaris = state.qaris.filter(q => q.id !== btn.dataset.id);
+        safeStorage.set('qaris_custom', state.qaris);
+        showToast('Qari dihapus dari katalog.', 'info');
+        render();
+      }
+      else if (act === 'admin-user-status') {
+        const target = state.users.find(u => u.id === btn.dataset.id);
+        const admin = getCurrentUser();
+        if (target && admin && admin.role === 'ADMIN') {
+          const st = btn.dataset.status;
+          target.approval_status = st;
+          if (st === 'APPROVED') {
+            target.approved_at = new Date().toISOString();
+            target.approved_by = admin.full_name;
+          }
+          saveUsers();
+          const msgMap = {
+            APPROVED: 'Selamat! Akun QURAN AUDIO – MUSLIM PRO Anda telah disetujui oleh admin. Silakan login menggunakan email dan password yang telah didaftarkan.',
+            REJECTED: 'Mohon maaf, pendaftaran akun QURAN AUDIO – MUSLIM PRO Anda belum dapat disetujui oleh admin.',
+            DEACTIVATED: 'Akun QURAN AUDIO – MUSLIM PRO Anda telah dinonaktifkan oleh admin.'
+          };
+          state.emailOutbox.unshift({ id: 'em-' + Date.now(), to: target.email, subject: `Status Akun: ${st}`, body: msgMap[st] || '', sentAt: new Date().toLocaleString('id-ID') });
+          state.adminLogs.unshift({ id: 'log-' + Date.now(), actor: admin.full_name, action: `Mengubah status ${target.email} menjadi ${st}`, time: new Date().toLocaleString('id-ID') });
+          safeStorage.set('emailOutbox', state.emailOutbox);
+          safeStorage.set('adminLogs', state.adminLogs);
+          showToast(`Status ${target.full_name} diubah menjadi ${st}`, 'success');
+          render();
+        }
+      }
+      else if (act === 'admin-user-role') {
+        const target = state.users.find(u => u.id === btn.dataset.id);
+        const admin = getCurrentUser();
+        if (target && admin && admin.role === 'ADMIN') {
+          target.role = target.role === 'ADMIN' ? 'USER' : 'ADMIN';
+          saveUsers();
+          state.adminLogs.unshift({ id: 'log-' + Date.now(), actor: admin.full_name, action: `Mengubah role ${target.email} menjadi ${target.role}`, time: new Date().toLocaleString('id-ID') });
+          safeStorage.set('adminLogs', state.adminLogs);
+          showToast(`Role ${target.full_name} diubah menjadi ${target.role}`, 'success');
+          render();
+        }
+      }
+      else if (act === 'admin-user-delete') {
+        const target = state.users.find(u => u.id === btn.dataset.id);
+        const admin = getCurrentUser();
+        if (target && admin && admin.role === 'ADMIN') {
+          state.users = state.users.filter(u => u.id !== target.id);
+          saveUsers();
+          state.adminLogs.unshift({ id: 'log-' + Date.now(), actor: admin.full_name, action: `Menghapus akun ${target.email}`, time: new Date().toLocaleString('id-ID') });
+          safeStorage.set('adminLogs', state.adminLogs);
+          showToast(`Akun ${target.email} dihapus.`, 'info');
+          render();
+        }
+      }
+      else if (act === 'close-modal') { state.modal = null; render(); }
+      else if (act === 'install-pwa') { triggerPWAInstall(); }
+    });
+
+    // --- FORM SUBMISSIONS ---
+    document.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const id = e.target.id;
+
+      if (id === 'login-form') {
+        const email = document.getElementById('login-email').value.trim().toLowerCase();
+        const pass = document.getElementById('login-pass').value;
+        const user = state.users.find(u => u.email.toLowerCase() === email && u.password === pass);
+        if (!user) {
+          showToast('Email atau password salah. Pastikan akun sudah terdaftar.', 'error');
+          return;
+        }
+        if (!user.email_verified) {
+          state.pendingVerifyEmail = user.email;
+          state.authView = 'verify';
+          showToast('Silakan verifikasi email Anda terlebih dahulu.', 'warning');
+          render();
+          return;
+        }
+        state.currentUserId = user.id;
+        safeStorage.set('currentUserId', user.id);
+        if (user.approval_status === 'APPROVED') {
+          state.tab = 'home';
+          showToast(`Selamat datang, ${user.full_name}!`, 'success');
+          fetchPrayerTimes();
+        }
+        render();
+      }
+      else if (id === 'register-form') {
+        const name = document.getElementById('reg-name').value.trim();
+        const email = document.getElementById('reg-email').value.trim().toLowerCase();
+        const p1 = document.getElementById('reg-pass').value;
+        const p2 = document.getElementById('reg-pass2').value;
+        if (p1 !== p2) { showToast('Konfirmasi password tidak cocok.', 'error'); return; }
+        if (state.users.some(u => u.email.toLowerCase() === email)) { showToast('Email sudah terdaftar.', 'error'); return; }
+
+        const newUser = {
+          id: 'usr-' + Date.now(), full_name: name, email, password: p1,
+          role: 'USER', approval_status: 'PENDING', email_verified: false,
+          created_at: new Date().toISOString(), approved_at: null, approved_by: null
+        };
+        state.users.unshift(newUser);
+        saveUsers();
+        state.emailOutbox.unshift({ id: 'em-' + Date.now(), to: email, subject: 'Verifikasi Email Pendaftaran', body: `Halo ${name}, silakan verifikasi email Anda untuk melanjutkan pendaftaran QURAN AUDIO – MUSLIM PRO.`, sentAt: new Date().toLocaleString('id-ID') });
+        safeStorage.set('emailOutbox', state.emailOutbox);
+        state.pendingVerifyEmail = email;
+        state.authView = 'verify';
+        showToast('Pendaftaran berhasil! Silakan verifikasi email Anda.', 'success');
+        render();
+      }
+      else if (id === 'forgot-form') {
+        const email = document.getElementById('forgot-email').value.trim();
+        showToast(`Tautan reset kata sandi telah dikirim ke ${email}`, 'success');
+        state.authView = 'login';
+        render();
+      }
+      else if (id === 'create-pl-form') {
+        const name = document.getElementById('new-pl-name').value.trim();
+        if (!name) return;
+        const pl = { id: 'pl-' + Date.now(), name, preset: false, icon: 'list-music', items: [] };
+        state.playlists.push(pl);
+        state.selectedPlaylistId = pl.id;
+        safeStorage.set('playlists', state.playlists);
+        state.modal = null;
+        showToast(`Playlist "${name}" berhasil dibuat!`, 'success');
+        render();
+      }
+      else if (id === 'add-qari-form') {
+        const name = document.getElementById('aq-name').value.trim();
+        const country = document.getElementById('aq-country').value.trim();
+        const bio = document.getElementById('aq-bio').value.trim();
+        const srv = document.getElementById('aq-server').value.trim();
+        const newQ = {
+          id: 'q_' + Date.now(), name, country, region: country.toLowerCase().includes('saudi') ? 'Arab Saudi' : 'Internasional',
+          bio, listeners: 'Baru', tags: ['baru'], initials: name.slice(0,2).toUpperCase(),
+          gradient: 'from-emerald-600 to-amber-800', customServer: srv,
+          audioUrl: (s) => srv ? `${srv.endsWith('/') ? srv : srv + '/'}${pad3(s)}.mp3` : `https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/${s}.mp3`
+        };
+        state.qaris.unshift(newQ);
+        safeStorage.set('qaris_custom', state.qaris);
+        state.modal = null;
+        showToast(`Qari "${name}" ditambahkan!`, 'success');
+        render();
+      }
+      else if (id === 'supabase-form') {
+        const url = document.getElementById('sb-url').value.trim();
+        const key = document.getElementById('sb-key').value.trim();
+        state.supabaseConfig = { url, anonKey: key, enabled: Boolean(url && key) };
+        safeStorage.set('supabaseConfig', state.supabaseConfig);
+        state.modal = null;
+        showToast(state.supabaseConfig.enabled ? 'Konfigurasi Supabase disimpan!' : 'Mode Simulasi Lokal aktif.', 'success');
+        render();
+      }
+    });
+
+    // --- INPUTS & RANGE SLIDERS ---
+    document.addEventListener('input', (e) => {
+      const el = e.target;
+      if (el.id === 'qari-search-input') { state.qariSearch = el.value; render(); document.getElementById('qari-search-input')?.focus(); }
+      else if (el.id === 'surah-search-input') { state.surahSearch = el.value; render(); document.getElementById('surah-search-input')?.focus(); }
+      else if (el.id === 'ambient-search-input') { state.ambient.search = el.value; render(); document.getElementById('ambient-search-input')?.focus(); }
+      else if (el.id === 'universal-search-input') { state.universalSearch = el.value; render(); document.getElementById('universal-search-input')?.focus(); }
+      else if (el.id === 'admin-user-search') { state.adminUserSearch = el.value; render(); document.getElementById('admin-user-search')?.focus(); }
+      else if (el.id === 'full-progress-range') {
+        if (state.player.duration > 0) audioEl.currentTime = (Number(el.value) / 100) * state.player.duration;
+      }
+      else if (el.id === 'full-volume-range') {
+        state.player.volume = Number(el.value);
+        audioEl.volume = state.player.volume;
+      }
+      else if (el.id === 'adhan-vol-range') {
+        state.adhan.volume = Number(el.value);
+        safeStorage.set('adhan', state.adhan);
+        render();
+      }
+      else if (el.id === 'settings-font-range') {
+        state.settings.arabicFontSize = Number(el.value);
+        saveSettings();
+        render();
+      }
+      else if (el.dataset.ambientVol) {
+        const id = el.dataset.ambientVol;
+        const val = Number(el.value);
+        state.ambient.active[id] = val;
+        ambientEngine.setVolume(id, val);
+        const label = el.nextElementSibling;
+        if (label) label.textContent = Math.round(val * 100) + '%';
+      }
+    });
+
+    document.addEventListener('change', (e) => {
+      const el = e.target;
+      if (el.id === 'adhan-voice-select') { state.adhan.voice = el.value; safeStorage.set('adhan', state.adhan); }
+      else if (el.id === 'adhan-pre-select') { state.adhan.preReminderMin = Number(el.value); safeStorage.set('adhan', state.adhan); }
+      else if (el.id === 'prayer-method-select') { state.prayer.method = Number(el.value); safeStorage.set('prayerMethod', state.prayer.method); fetchPrayerTimes(); }
+      else if (el.id === 'prayer-school-select') { state.prayer.school = Number(el.value); safeStorage.set('prayerSchool', state.prayer.school); fetchPrayerTimes(); }
+    });
+
+    // =========================================================================
+    // 16B. PWA SERVICE WORKER & INSTALL PROMPT (ANDROID / DESKTOP)
+    // =========================================================================
+    let deferredInstallPrompt = null;
+    const isStandalonePWA = () =>
+      window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(() => {});
+      });
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      render();
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      showToast('Aplikasi QURAN AUDIO – MUSLIM PRO berhasil diinstall ke HP!', 'success');
+      render();
+    });
+
+    async function triggerPWAInstall() {
+      if (isStandalonePWA()) {
+        showToast('Aplikasi sudah terpasang dan berjalan dalam mode PWA.', 'info');
+        return;
+      }
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        if (choice && choice.outcome === 'accepted') {
+          showToast('Memasang aplikasi ke layar utama...', 'success');
+        }
+        render();
+      } else {
+        showToast('Di Chrome HP: tekan titik tiga (⋮) di kanan atas lalu pilih "Tambahkan ke layar utama" atau "Install aplikasi".', 'info');
+      }
+    }
+
+    // Handle PWA shortcut hash routes (#surah_list, #prayer, #ambient)
+    const initHash = (location.hash || '').replace('#', '');
+    if (['surah_list', 'prayer', 'ambient', 'qari', 'playlist'].includes(initHash)) {
+      state.tab = initHash;
+    }
+
+    // =========================================================================
+    // 17. BOOTSTRAP
+    // =========================================================================
+    render();
+    const bootUser = getCurrentUser();
+    if (bootUser && bootUser.approval_status === 'APPROVED') {
+      fetchPrayerTimes();
+    }
+  })();
+  </script>
+</body>
+</html>

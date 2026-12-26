@@ -1,0 +1,55 @@
+{
+  "id": "/?source=pwa",
+  "name": "QURAN AUDIO – MUSLIM PRO",
+  "short_name": "Quran Audio",
+  "description": "Dengarkan Al-Qur'an, Ingat Waktu Salat, Dekatkan Hati kepada Allah.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "lang": "id",
+  "categories": ["lifestyle", "music", "education"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "114 Surat Al-Qur'an",
+      "short_name": "114 Surat",
+      "url": "/#surah_list",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Jadwal Salat & Azan",
+      "short_name": "Jadwal Salat",
+      "url": "/#prayer",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Suara Latar",
+      "short_name": "Suara Latar",
+      "url": "/#ambient",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}
