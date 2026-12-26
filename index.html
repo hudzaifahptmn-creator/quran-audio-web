@@ -3228,7 +3228,7 @@
           if (sbClient && target.id && !String(target.id).startsWith('usr-')) {
             const { error } = await sbClient
               .from('profiles')
-              .update({ approval_status: st, approved_at: approvedAt, approved_by: admin.full_name })
+              .update({ approval_status: st, approved_at: approvedAt, approved_by: st === 'APPROVED' ? admin.id : null })
               .eq('id', target.id);
             if (error) showToast('Gagal update ke Supabase: ' + error.message, 'error');
             else await syncUsersFromSupabase(true);
