@@ -1123,11 +1123,20 @@
       safeStorage.set('recentSurahs', state.recentSurahs);
 
       const primaryUrl = qari.audioUrl(surah.number);
+      const qariBackups = {
+        sudais: `https://server11.mp3quran.net/sds/${pad3(surah.number)}.mp3`,
+        shuraim: `https://server7.mp3quran.net/shur/${pad3(surah.number)}.mp3`,
+        muaiqly: `https://server12.mp3quran.net/maher/${pad3(surah.number)}.mp3`,
+        husary: `https://server13.mp3quran.net/husr/${pad3(surah.number)}.mp3`,
+        abdulbasit: `https://server7.mp3quran.net/basit/${pad3(surah.number)}.mp3`,
+        alafasy: `https://server8.mp3quran.net/afs/${pad3(surah.number)}.mp3`,
+        rifai: `https://server8.mp3quran.net/hani/${pad3(surah.number)}.mp3`,
+        ajamy: `https://server10.mp3quran.net/ajm/${pad3(surah.number)}.mp3`
+      };
       const fallbackUrls = [
         primaryUrl,
-        `https://server8.mp3quran.net/afs/${pad3(surah.number)}.mp3`,
-        `https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/${surah.number}.mp3`,
-        `https://server11.mp3quran.net/sds/${pad3(surah.number)}.mp3`
+        qariBackups[qari.id] || null,
+        `https://server8.mp3quran.net/afs/${pad3(surah.number)}.mp3`
       ].filter((v, i, a) => v && a.indexOf(v) === i);
 
       const tryPlayIndex = (idx) => {
