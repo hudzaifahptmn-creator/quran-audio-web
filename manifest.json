@@ -1,8 +1,8 @@
 {
   "id": "/?source=pwa",
   "name": "QURO",
-"short_name": "QURO",
-"description": "Quran Audio & Prayer Times",
+  "short_name": "QURO",
+  "description": "Quran Audio & Prayer Times",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
