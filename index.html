@@ -861,7 +861,7 @@
         volume: 0.9,
         activeAyah: null,
         miniHidden: false,
-        queue: [1, 36, 55, 56, 67, 112, 113, 114]
+        queue: []
       },
 
       // Ambient Sound State
@@ -1255,14 +1255,17 @@
       updateProgressDOM();
     });
     audioEl.addEventListener('ended', () => {
+      if (state.player.activeAyah !== null) {
+        state.player.isPlaying = false;
+        state.player.activeAyah = null;
+        render();
+        return;
+      }
       if (state.player.repeatMode === 'one') {
         audioEl.currentTime = 0;
         audioEl.play().catch(() => {});
-      } else if (state.player.repeatMode === 'all' || state.player.shuffle) {
-        playNextSurah();
       } else {
-        state.player.isPlaying = false;
-        renderPlayerBars();
+        playNextSurah();
       }
     });
 
@@ -2983,7 +2986,7 @@
       else if (act === 'open-ambient-from-player') { state.fullPlayerOpen = false; state.tab = 'ambient'; render(); }
 
       // --- PLAYER CONTROLS ---
-      else if (act === 'play-surah') { playSurah(Number(btn.dataset.surah), btn.dataset.qari, true); }
+      else if (act === 'play-surah') { state.player.queue = []; playSurah(Number(btn.dataset.surah), btn.dataset.qari, true); }
       else if (act === 'play-ayah') { playSingleAyahAudio(btn.dataset.url, Number(btn.dataset.ayah)); }
       else if (act === 'toggle-play') { togglePlayPause(); }
       else if (act === 'next-surah') { playNextSurah(); }
