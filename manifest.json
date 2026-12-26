@@ -1,8 +1,8 @@
 {
   "id": "/?source=pwa",
-  "name": "QURAN AUDIO – MUSLIM PRO",
-  "short_name": "Quran Audio",
-  "description": "Dengarkan Al-Qur'an, Ingat Waktu Salat, Dekatkan Hati kepada Allah.",
+  "name": "QURO",
+"short_name": "QURO",
+"description": "Quran Audio & Prayer Times",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
