@@ -1456,7 +1456,7 @@
         const triggerKey = `${now.toDateString()}-${next.key}`;
         if (diff <= 1 && state.adhan.enabled[next.key] && state.prayer.lastTriggeredKey !== triggerKey) {
           state.prayer.lastTriggeredKey = triggerKey;
-          if (!state.adhan.silentMode) playOnlineAdhan(state.adhan.voice, state.adhan.volume);
+          if (!state.adhan.silentMode && !window.AndroidAdhan) playOnlineAdhan(state.adhan.voice, state.adhan.volume);
           showToast(`Waktu ${next.label} telah tiba (${next.time})`, 'success');
           if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
             try { new Notification(`Waktu ${next.label} Tiba`, { body: `Saatnya menunaikan salat ${next.label} (${state.prayer.location.name})` }); } catch (e) {}
@@ -3117,9 +3117,11 @@
           showToast('Suara azan dihentikan.', 'info');
           return;
         }
-        playOnlineAdhan(state.adhan.voice, state.adhan.volume);
         if (window.AndroidAdhan && typeof window.AndroidAdhan.testAlarmIn10Seconds === 'function') {
           window.AndroidAdhan.testAlarmIn10Seconds();
+          showToast('Tes azan native APK dijadwalkan (berbunyi dalam 10 detik).', 'success');
+        } else {
+          playOnlineAdhan(state.adhan.voice, state.adhan.volume);
         }
       }
       else if (act === 'toggle-adhan-silent') {
